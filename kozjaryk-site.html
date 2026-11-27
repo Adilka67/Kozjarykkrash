@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i="title">Kozjaryk — кулон, который читает мир вслух</title>
+<meta name="description" content="Носимый ИИ-помощник для людей со слабым зрением: читает вывески, узнаёт купюры и подсказывает дорогу на казахском, русском и английском. $129." data-imeta="desc">
+<meta name="theme-color" content="#0F1A15">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kozjaryk — кулон, который читает мир вслух" data-imeta="title">
+<meta property="og:description" content="Носимый ИИ-помощник для людей со слабым зрением: читает вывески, узнаёт купюры и подсказывает дорогу на казахском, русском и английском. $129." data-imeta="desc">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F1A15'/%3E%3Cpath d='M10 33Q32 10 54 33Q32 56 10 33Z' fill='none' stroke='%237EE3A0' stroke-width='5'/%3E%3Ccircle cx='32' cy='33' r='9' fill='%237EE3A0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Onest:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Onest:wght@600;700;800&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Onest:wght@600;700;800&amp;display=swap"></noscript>
+<script>
+/* Runs before paint: restores saved accessibility settings so the page never flashes in the wrong mode. */
+(function(){
+  var r=document.documentElement;r.className="js";
+  try{
+    var s=JSON.parse(localStorage.getItem("kj_set")||"{}");
+    if(s.z){r.style.setProperty("--z",s.z);if(s.z>=1.5)r.setAttribute("data-big","")}
+    if(s.theme)r.setAttribute("data-theme",s.theme);
+    if(s.sp)r.setAttribute("data-spacing","wide");
+    if(s.mo===0)r.setAttribute("data-motion","off");
+  }catch(e){}
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Kozjaryk","description":"Wearable AI assistant for people with low vision: reads signs, recognises tenge banknotes and guides the way in Kazakh, Russian and English.","brand":{"@type":"Brand","name":"Kozjaryk"},"category":"Assistive technology"}
+</script>
+<style>
+/* =====================================================================
+   1. Tokens
+   ===================================================================== */
+:root{
+  --z:1;
+  --zd:calc(1 + (var(--z) - 1) * .45);
+  --maxw:1160px;
+  --hdr:68px;
+  --r-xl:36px;
+  --r-lg:28px;
+  --r-md:20px;
+  --r-sm:14px;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --display:"Onest","Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --mint:#7EE3A0;
+  --amber:#F2B33D;
+  --forest:#0F1A15;
+}
+
+/* Light tones (default) */
+.tone-light{
+  --bg:#F6F7F2;--card:#FFFFFF;--card2:#EEF2EC;--ink:#102018;--muted:#4A5A51;--line:#D3DCD4;
+  --accent:#1A6E3F;--btn-bg:#0F1A15;--btn-ink:#F6F7F2;--focus:#0F1A15;--err:#B3261E;--chip:#E3EBE4;
+}
+.tone-soft{
+  --bg:#E8EEE6;--card:#F8FAF6;--card2:#DFE7DD;--ink:#102018;--muted:#46564D;--line:#C9D4CA;
+  --accent:#1A6E3F;--btn-bg:#0F1A15;--btn-ink:#F6F7F2;--focus:#0F1A15;--err:#B3261E;--chip:#D8E2D9;
+}
+.tone-dark{
+  --bg:#0F1A15;--card:#16241D;--card2:#1C2E25;--ink:#EEF3EE;--muted:#A9BDB1;--line:#2B3F34;
+  --accent:#7EE3A0;--btn-bg:#7EE3A0;--btn-ink:#0F1A15;--focus:#F2B33D;--err:#FF9A8F;--chip:#1C2E25;
+}
+.tone-deep{
+  --bg:#09110D;--card:#121D17;--card2:#18261F;--ink:#EEF3EE;--muted:#A3B8AB;--line:#24352C;
+  --accent:#7EE3A0;--btn-bg:#7EE3A0;--btn-ink:#0F1A15;--focus:#F2B33D;--err:#FF9A8F;--chip:#18261F;
+}
+
+/* Dark appearance: light sections turn into soft dark ones */
+:root[data-theme="dark"] .tone-light{
+  --bg:#111C17;--card:#18261F;--card2:#1E2F26;--ink:#EEF3EE;--muted:#A9BDB1;--line:#2B3F34;
+  --accent:#7EE3A0;--btn-bg:#7EE3A0;--btn-ink:#0F1A15;--focus:#F2B33D;--err:#FF9A8F;--chip:#1E2F26;
+}
+:root[data-theme="dark"] .tone-soft{
+  --bg:#14211B;--card:#1A2A22;--card2:#203328;--ink:#EEF3EE;--muted:#A9BDB1;--line:#2E4337;
+  --accent:#7EE3A0;--btn-bg:#7EE3A0;--btn-ink:#0F1A15;--focus:#F2B33D;--err:#FF9A8F;--chip:#203328;
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="auto"] .tone-light{
+    --bg:#111C17;--card:#18261F;--card2:#1E2F26;--ink:#EEF3EE;--muted:#A9BDB1;--line:#2B3F34;
+    --accent:#7EE3A0;--btn-bg:#7EE3A0;--btn-ink:#0F1A15;--focus:#F2B33D;--err:#FF9A8F;--chip:#1E2F26;
+  }
+  :root[data-theme="auto"] .tone-soft{
+    --bg:#14211B;--card:#1A2A22;--card2:#203328;--ink:#EEF3EE;--muted:#A9BDB1;--line:#2E4337;
+    --accent:#7EE3A0;--btn-bg:#7EE3A0;--btn-ink:#0F1A15;--focus:#F2B33D;--err:#FF9A8F;--chip:#203328;
+  }
+}
+
+/* High contrast: black, white and yellow everywhere */
+:root[data-theme="hc"] .tone-light,
+:root[data-theme="hc"] .tone-soft,
+:root[data-theme="hc"] .tone-dark,
+:root[data-theme="hc"] .tone-deep{
+  --bg:#000;--card:#000;--card2:#000;--ink:#FFF;--muted:#FFF;--line:#FFF;
+  --accent:#FFE600;--btn-bg:#FFE600;--btn-ink:#000;--focus:#00E5FF;--err:#FF8A80;--chip:#000;
+}
+@media (prefers-contrast:more){
+  :root[data-theme="auto"] .tone-light,:root[data-theme="auto"] .tone-soft{--muted:#2E3B34;--line:#7B8A80}
+}
+
+/* =====================================================================
+   2. Base
+   ===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{
+  font-size:calc(112.5% * var(--z));
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--hdr) + 20px);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:1rem;
+  line-height:1.6;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-wrap:break-word;
+}
+:root[data-big] body{overflow-wrap:anywhere}
+:root[data-big] table{overflow-wrap:normal}
+:root[data-spacing="wide"] body{letter-spacing:.05em;word-spacing:.14em;line-height:1.85}
+img,svg{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:8px}
+::selection{background:var(--mint);color:var(--forest)}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;overflow-wrap:anywhere;text-wrap:balance}
+.lead,.answer,.eyebrow,label,legend{overflow-wrap:anywhere}
+p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+main:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-100px;z-index:200;background:var(--amber);color:var(--forest);padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+section{background:var(--bg);color:var(--ink);padding-block:clamp(76px,10vw,132px);position:relative}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:min(calc(clamp(1.9rem,1.1rem + 2.7vw,3.4rem) / var(--z) * var(--zd)),10.5vw);font-weight:700;letter-spacing:-.025em;max-width:20ch;margin-bottom:.45em}
+.lead{font-size:clamp(1.05rem,1rem + .3vw,1.25rem);color:var(--muted);max-width:60ch}
+.center{text-align:center}
+.center h2,.center .lead{margin-inline:auto}
+.src{font-size:.82rem;color:var(--muted)}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:56px;padding:0 28px;border-radius:999px;border:2px solid transparent;
+  background:var(--btn-bg);color:var(--btn-ink);
+  font-size:1.02rem;font-weight:600;text-decoration:none;cursor:pointer;
+  max-width:100%;text-align:center;line-height:1.25;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px -10px rgba(0,0,0,.45)}
+.btn:active{transform:translateY(0)}
+.btn.line{background:transparent;color:var(--ink);border-color:currentColor}
+.btn.small{min-height:48px;padding:0 20px;font-size:.95rem}
+.btn svg{width:20px;height:20px;flex:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+:root[data-theme="hc"] a:not(.btn){color:#FFE600;text-decoration:underline}
+:root[data-theme="hc"] .btn{color:var(--btn-ink)}
+:root[data-theme="hc"] .btn.line{color:#FFF;border-color:#FFF}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--r-lg);padding:clamp(24px,3vw,36px);border:1px solid var(--line)}
+:root[data-theme="hc"] .card{border:2px solid #FFF}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+
+/* Reveal on scroll (content stays visible without JS) */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* =====================================================================
+   3. Header + accessibility panel
+   ===================================================================== */
+.top{position:sticky;top:0;z-index:100;background:rgba(15,26,21,.9);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .3s}
+.top.sc{box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+:root[data-theme="hc"] .top{background:#000;border-bottom:2px solid #FFF}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:var(--hdr)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.01em;margin-right:auto}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:4px}
+.nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.92rem;padding:10px 12px;border-radius:999px}
+.nav a:hover{color:var(--ink);background:var(--card2)}
+.langs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card)}
+.langs button{min-height:44px;min-width:52px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.85rem;font-weight:700;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.a11yb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600;font-size:.9rem;cursor:pointer}
+.a11yb[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.a11yb svg{width:22px;height:22px}
+.panel{position:absolute;right:clamp(12px,3vw,40px);top:calc(100% + 10px);width:min(440px,calc(100vw - 24px));max-height:calc(100vh - var(--hdr) - 28px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+:root[data-theme="hc"] .panel{border:2px solid #FFF}
+.panel h2{font-size:1.3rem;margin-bottom:16px;max-width:none}
+.pgroup{margin-bottom:18px}
+.pgroup h3{font-family:var(--font);font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:8px;letter-spacing:.02em}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:.92rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pfoot{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+.pfoot button{flex:1 1 160px}
+.pmsg{min-height:1.4em;font-size:.88rem;color:var(--accent);margin-top:10px}
+
+/* =====================================================================
+   4. Hero
+   ===================================================================== */
+.hero{padding-block:clamp(56px,8vw,110px) clamp(64px,8vw,120px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:min(900px,90vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(126,227,160,.22),rgba(126,227,160,0));pointer-events:none}
+:root[data-theme="hc"] .hero::before{display:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,5vw,64px)}
+.hero h1{font-size:min(calc(clamp(2.4rem,1.2rem + 5vw,5.2rem) / var(--z) * var(--zd)),13vw);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin-bottom:24px}
+.hero h1 .hl{color:var(--accent);display:block}
+.hero .lead{margin-bottom:32px;font-size:clamp(1.08rem,1rem + .45vw,1.35rem)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:40px 0 0;padding:0;list-style:none;max-width:560px}
+.facts li{border-top:2px solid var(--line);padding-top:12px}
+.facts b{display:block;font-family:var(--display);font-size:calc(clamp(1.4rem,1rem + 1.2vw,2rem) / var(--z) * var(--zd));font-weight:800;color:var(--ink);line-height:1.1}
+.facts span{font-size:.85rem;color:var(--muted)}
+.shot{position:relative;display:grid;place-items:center;margin:0}
+.shot .halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(126,227,160,.35);animation:halo 5s var(--ease) infinite}
+.shot .halo:nth-child(2){animation-delay:1.6s}
+.shot .halo:nth-child(3){animation-delay:3.2s}
+.shot img{position:relative;width:min(100%,420px);height:auto;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55));transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;animation:float 7s ease-in-out infinite}
+.shot figcaption{position:relative;margin-top:10px;font-size:.8rem;color:var(--muted)}
+@keyframes float{50%{translate:0 -14px}}
+@keyframes halo{0%{transform:scale(.6);opacity:0}30%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+
+/* =====================================================================
+   5. Problem
+   ===================================================================== */
+.stats{margin-top:44px}
+.stat b{display:block;font-family:var(--display);font-size:min(calc(clamp(2.6rem,1.6rem + 3vw,4.2rem) / var(--z) * var(--zd)),14vw);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--accent);margin-bottom:14px}
+.stat b{white-space:nowrap}
+.stat p{font-size:1.02rem;margin-bottom:14px}
+.why{margin-top:22px}
+
+/* =====================================================================
+   6. Demo
+   ===================================================================== */
+.stage{max-width:900px;margin:40px auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;text-align:left}
+.stage>svg{width:100%;height:auto}
+.scene{filter:blur(9px);transition:filter .9s var(--ease)}
+.stage.clear .scene{filter:none}
+.tag{opacity:0;transition:opacity .4s}
+.tag.on{opacity:1}
+.dpad{padding:22px clamp(18px,3vw,30px) 26px;display:grid;gap:16px}
+.hint{color:var(--muted);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.pill{min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card2);color:var(--ink);font-size:.95rem;font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s}
+.chips button:hover,.pill:hover{border-color:var(--accent)}
+.chips button[aria-pressed="true"],.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
+.answer{font-family:var(--display);font-size:clamp(1.2rem,1rem + .9vw,1.6rem);font-weight:600;line-height:1.35;min-height:2.8em}
+.vib{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.vp{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:var(--card2);color:var(--muted);font-size:.88rem;border:2px solid transparent}
+.vp .dots{display:flex;gap:4px}
+.vp .dots i{display:block;width:10px;height:10px;border-radius:50%;background:currentColor}
+.vp .dots i.long{width:30px;border-radius:6px}
+.vp.on{color:var(--ink);border-color:var(--amber)}
+.vp.on .dots i{background:var(--amber);animation:pulse .5s ease-out 3}
+:root[data-theme="hc"] .vp.on .dots i{background:#FFE600}
+@keyframes pulse{50%{transform:scale(1.5)}}
+.vst{font-size:.92rem;color:var(--accent);min-height:1.5em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row .lab{flex:1 0 100%;font-size:.88rem;color:var(--muted)}
+.sp{font-size:.92rem;color:var(--accent);min-height:1.4em}
+.cap{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+@media (min-width:1100px){
+  /* picture + answer on the left, controls on the right; DOM (and focus) order stays the same */
+  .stage{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:36px;row-gap:14px;padding:24px 34px 28px 24px;align-items:start}
+  .dpad{display:contents}
+  .stage>svg{grid-column:1;grid-row:1/4;border-radius:22px;overflow:hidden}
+  .dpad>.hint{grid-column:2;grid-row:1;margin-top:6px}
+  .dpad>#qs{grid-column:2;grid-row:2}
+  .dpad>.row:nth-of-type(3){grid-column:2;grid-row:3}
+  .dpad>.row:nth-of-type(4){grid-column:2;grid-row:4}
+  .dpad>.row:nth-of-type(5){grid-column:2;grid-row:5}
+  .dpad>.sp{grid-column:2;grid-row:6}
+  .dpad>.cap{grid-column:2;grid-row:7/9}
+  .dpad>.answer{grid-column:1;grid-row:4/7;padding:6px 6px 0}
+  .dpad>.vib{grid-column:1;grid-row:7;padding:0 6px}
+  .dpad>.vst{grid-column:1;grid-row:8;padding:0 6px}
+}
+
+/* =====================================================================
+   7. One button
+   ===================================================================== */
+.ctl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:stretch;margin-top:44px}
+.acts{display:grid;gap:14px;align-content:start}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:center;text-align:left;width:100%;padding:22px 24px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
+.act:hover{transform:translateX(4px);border-color:var(--accent)}
+.act.on{border-color:var(--accent);background:var(--card2)}
+.act .ic{grid-row:span 2;display:flex;gap:5px;align-items:center;justify-content:center;width:72px;height:56px;border-radius:16px;background:var(--chip)}
+.act .ic i{width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.act .ic i.hold{width:36px;border-radius:7px}
+.act b{font-family:var(--display);font-size:1.25rem}
+.act span{color:var(--muted);font-size:.95rem}
+.simbox{display:grid;place-items:center;align-content:center;gap:18px;padding:32px 24px;border-radius:var(--r-lg);background:var(--card2);text-align:center}
+.simbox h3{font-size:1.3rem}
+.simbox p{color:var(--muted);font-size:.92rem;max-width:34ch}
+.pend{position:relative;width:180px;height:300px;border-radius:90px;background:linear-gradient(150deg,#C3C9CE,#8D949B 55%,#646B72);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 30px 50px -20px rgba(0,0,0,.6);display:grid;justify-items:center;padding-top:38px}
+.pend .lens{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#3C6A8C,#16283A 55%,#05090D);box-shadow:0 0 0 7px #1A1F24}
+.pend .led{position:absolute;right:36px;top:30px;width:10px;height:10px;border-radius:50%;background:#5a4a2a;transition:background-color .2s,box-shadow .2s}
+.pend.live .led{background:var(--amber);box-shadow:0 0 14px var(--amber)}
+.simbtn{position:absolute;left:50%;bottom:44px;translate:-50% 0;width:96px;height:96px;border-radius:50%;border:6px solid #2A3036;background:radial-gradient(circle at 40% 35%,#A4ABB1,#5F666D);cursor:pointer;display:grid;place-items:center;transition:transform .12s}
+.simbtn::after{content:"";width:14px;height:14px;border-radius:50%;background:#E1E5E8;box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.simbtn.down{transform:scale(.92)}
+.simbtn:focus-visible{outline:4px solid var(--focus);outline-offset:6px}
+.simout{font-family:var(--display);font-weight:600;font-size:1.15rem;min-height:1.5em;color:var(--ink)}
+
+/* =====================================================================
+   8. How it works
+   ===================================================================== */
+.howcard{margin-top:40px;background:#0F1A15;color:#EEF3EE;border-radius:var(--r-xl);padding:clamp(20px,3vw,36px)}
+:root[data-theme="hc"] .howcard{background:#000;border:2px solid #FFF}
+.how svg{width:100%;height:auto;max-width:880px;margin:0 auto}
+.how .nd{fill:#1C2E25;stroke:#3A5245;stroke-width:2;transition:fill .4s,stroke .4s}
+.how .ln{fill:none;stroke:#3A5245;stroke-width:3;stroke-dasharray:6 8}
+.how .lit{fill:#F2B33D}
+.how .wave{fill:none;stroke:#3A5245;stroke-width:3;stroke-linecap:round;transition:stroke .4s}
+.how[data-s="0"] .n0,.how[data-s="1"] .n1,.how[data-s="2"] .n2,.how[data-s="3"] .n3{fill:#26402F;stroke:#F2B33D}
+.how[data-s="0"] .l0,.how[data-s="1"] .l1,.how[data-s="2"] .l1{stroke:#F2B33D;animation:dash 1s linear infinite}
+.how[data-s="2"] .w2,.how[data-s="3"] .w3{stroke:#F2B33D}
+.how[data-s="3"] .n3{animation:buzz .12s linear 12}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@keyframes buzz{0%,100%{transform:translateX(0)}33%{transform:translateX(-2px)}66%{transform:translateX(2px)}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px;padding:0;list-style:none;counter-reset:st}
+.steps button{display:block;align-content:start;width:100%;height:100%;min-height:92px;text-align:left;vertical-align:top;padding:14px 16px;border-radius:18px;border:2px solid #2B3F34;background:#16241D;color:#EEF3EE;font-size:.92rem;cursor:pointer}
+.steps button::before{counter-increment:st;content:counter(st);display:block;font-family:var(--display);font-weight:800;color:#7EE3A0;margin-bottom:4px}
+.steps button[aria-pressed="true"]{border-color:#F2B33D}
+:root[data-theme="hc"] .steps button{background:#000;border-color:#FFF;color:#FFF}
+:root[data-theme="hc"] .steps button[aria-pressed="true"]{border-color:#FFE600;outline:2px solid #FFE600}
+.howctl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:16px}
+.howctl .pill{background:#1C2E25;color:#EEF3EE;border-color:#2B3F34}
+.howctl p{font-size:.82rem;color:#A9BDB1}
+
+/* =====================================================================
+   9. Inside
+   ===================================================================== */
+.inside{margin:40px 0 0}
+.inside img{width:100%;height:auto;border-radius:var(--r-xl);background:#000}
+.layers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:0;list-style:none;counter-reset:ly;text-align:center}
+.layers li{font-size:.85rem;color:var(--muted)}
+.layers li::before{counter-increment:ly;content:counter(ly);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:6px;border-radius:50%;background:var(--chip);color:var(--accent);font-weight:700;font-size:.78rem}
+.parts{margin-top:28px}
+.parts h3{font-size:1.2rem;margin-bottom:12px}
+.parts ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.parts li{position:relative;padding-left:22px;color:var(--muted);font-size:.95rem}
+.parts li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.more{margin-top:20px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line)}
+.more summary{min-width:0;overflow-wrap:anywhere;cursor:pointer;padding:18px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--accent);transition:transform .25s}
+.more[open] summary::after{transform:rotate(45deg)}
+.more .body{padding:0 22px 20px;color:var(--muted)}
+.more .body h3{font-size:1rem;color:var(--ink);margin:10px 0 6px;font-family:var(--font)}
+.more .body ul{margin:0;padding-left:1.2em}
+
+/* =====================================================================
+   10. Compare
+   ===================================================================== */
+.tablebox{margin-top:36px;overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card)}
+:root[data-theme="hc"] .tablebox{border:2px solid #FFF}
+table{width:100%;border-collapse:collapse;min-width:620px}
+caption{text-align:left;padding:18px 22px 6px;color:var(--muted);font-size:.88rem}
+th,td{text-align:left;padding:16px 22px;border-top:1px solid var(--line)}
+thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+tbody th{font-family:var(--display);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+tr.us{background:var(--chip)}
+tr.us th{color:var(--accent)}
+tr.us td.num{color:var(--accent);font-family:var(--display);font-size:1.2rem}
+.tag-us{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--accent);color:var(--btn-ink);font-family:var(--font);font-size:.72rem;font-weight:700;vertical-align:middle}
+
+/* =====================================================================
+   11. Price
+   ===================================================================== */
+.pricebox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
+.big{font-family:var(--display);font-weight:800;font-size:min(calc(clamp(4rem,2.2rem + 7vw,8rem) / var(--z) * var(--zd)),22vw);line-height:.95;letter-spacing:-.05em;color:var(--accent)}
+.bigt{color:var(--muted);margin-top:10px}
+.checks{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.checks li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:1.02rem}
+.checks svg{width:28px;height:28px;color:var(--accent)}
+.pricebox .btn{margin-top:26px}
+
+/* =====================================================================
+   12. Safety, roadmap, team, FAQ
+   ===================================================================== */
+.safe h3{font-size:1.2rem;margin-bottom:10px}
+.safe p{color:var(--muted);font-size:.96rem}
+.safe .ic{width:48px;height:48px;border-radius:14px;background:var(--chip);display:grid;place-items:center;margin-bottom:16px;color:var(--accent)}
+.safe .ic svg{width:26px;height:26px}
+.safe .card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-content:start}
+.safe .ic{grid-row:span 2}
+.safe h3{align-self:center;margin:0 0 6px}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:44px 0 0;padding:0;list-style:none;position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--line)}
+.road li{position:relative;padding-top:58px}
+.road li::before{content:"";position:absolute;left:0;top:12px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.road li.now::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 6px var(--chip)}
+.road h3{font-size:1.15rem;margin-bottom:6px}
+.road p{color:var(--muted);font-size:.92rem}
+.road .badge{position:absolute;left:34px;top:9px;padding:2px 10px;border-radius:999px;background:var(--accent);color:var(--btn-ink);font-size:.72rem;font-weight:700}
+.team{margin-top:40px}
+.member{display:flex;align-items:center;gap:18px}
+.ava{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--btn-ink);font-family:var(--display);font-weight:800;font-size:1.4rem}
+.member h3{font-size:1.2rem}
+.hire{margin-top:20px;color:var(--muted)}
+.faq{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:860px}
+.faq .more{margin-top:0}
+@media (min-width:1020px){.faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}.faqgrid .faq{margin-top:8px}}
+
+/* =====================================================================
+   13. Forms
+   ===================================================================== */
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:600px;text-align:left}
+.center form{margin-inline:auto}
+.f{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-weight:600;font-size:.95rem}
+input[type="text"],input[type="email"],select,textarea{
+  width:100%;min-width:0;max-width:100%;min-height:56px;padding:14px 16px;border-radius:var(--r-sm);
+  border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:400;font-size:1rem;
+}
+textarea{min-height:110px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--muted)}
+input[aria-invalid="true"]{border-color:var(--err)}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:.92rem}
+.chk input{width:24px;height:24px;margin-top:3px;flex:none;accent-color:var(--accent)}
+fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+legend{font-weight:600;padding:0;margin-bottom:6px;font-size:.95rem}
+.lk{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+.err{color:var(--err);min-height:1.5em;font-size:.95rem;font-weight:600}
+.ok{max-width:600px;margin:24px auto 0;background:var(--card);border:2px solid var(--accent);color:var(--ink);padding:22px;border-radius:var(--r-md);text-align:left}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pform{max-width:640px;margin:24px auto 0;text-align:left}
+.pform form{padding:0 22px 22px}
+
+/* =====================================================================
+   14. Video, stories, footer, dialogs
+   ===================================================================== */
+.vwrap{aspect-ratio:16/9;max-width:900px;margin:36px auto 0;border-radius:var(--r-xl);overflow:hidden;background:#000}
+.vwrap iframe{width:100%;height:100%;border:0}
+.quotes{display:grid;gap:16px;max-width:780px;margin:36px auto 0}
+blockquote{margin:0;text-align:left}
+blockquote p{font-size:1.15rem;margin-bottom:10px}
+cite{color:var(--muted);font-style:normal}
+footer{background:var(--bg);color:var(--ink);padding:56px 0 48px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+footer p{color:var(--muted);font-size:.92rem;max-width:46ch}
+footer h2{font-size:1rem;font-family:var(--font);margin-bottom:12px;max-width:none}
+footer ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.9rem}
+.fbot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px;font-size:.88rem;color:var(--muted)}
+dialog{width:min(580px,calc(100vw - 32px));max-height:calc(100vh - 48px);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+:root[data-theme="hc"] dialog{border:2px solid #FFF}
+dialog h2{font-size:1.6rem;max-width:none}
+dialog p,dialog li{color:var(--muted);margin-bottom:12px}
+dialog ul{padding-left:1.2em;margin:0 0 8px}
+
+/* =====================================================================
+   15. Responsive
+   ===================================================================== */
+@media (max-width:1020px){
+  .nav{display:none}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .hero .wrap,.ctl,.pricebox{grid-template-columns:minmax(0,1fr)}
+  .shot{order:-1}
+  .shot img{width:min(62vw,300px)}
+  .grid3,.grid2{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road{grid-template-columns:minmax(0,1fr);gap:0}
+  .road::before{left:10px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .road li{padding:6px 0 26px 46px}
+  .road li::before{top:8px}
+  .road .badge{position:static;display:inline-block;margin-bottom:6px}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .a11yb .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .a11yb{padding:0 12px}
+  .langs button{min-width:44px;padding:0 6px}
+  .layers{grid-template-columns:repeat(2,minmax(0,1fr));text-align:left}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  :root[data-big] .facts{grid-template-columns:minmax(0,1fr)}
+  :root[data-big] .act{grid-template-columns:minmax(0,1fr)}
+  :root[data-big] .act .ic{grid-row:auto}
+  .grid4{grid-template-columns:minmax(0,1fr)}
+  .top .wrap{flex-wrap:wrap;gap:8px;row-gap:6px;padding-block:6px}
+}
+@media (max-width:860px){
+  :root[data-big] .top{position:relative}
+  :root[data-big]{scroll-padding-top:20px}
+}
+@media (max-width:380px){
+  .logo span{display:none}
+}
+
+/* =====================================================================
+   16. Motion preferences + print
+   ===================================================================== */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+:root[data-motion="off"]{scroll-behavior:auto}
+:root[data-motion="off"] *,:root[data-motion="off"] *::before,:root[data-motion="off"] *::after{animation:none!important;transition:none!important}
+:root[data-motion="off"] .rv{opacity:1;transform:none}
+@media print{
+  .top,.panel,.cta,.stage,.simbox,.howcard,form,.pform,dialog{display:none!important}
+  section{padding-block:24px}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="tone-light">
+<a class="skip" href="#main" data-i="a11y.skip">Перейти к содержанию</a>
+
+<!-- ============ HEADER ============ -->
+<header class="top tone-dark" id="top">
+  <div class="wrap">
+    <a class="logo" href="#main" data-ia="nav.home" aria-label="Kozjaryk — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#16241D"/><path d="M10 33Q32 10 54 33Q32 56 10 33Z" fill="none" stroke="#7EE3A0" stroke-width="4.5" stroke-linejoin="round"/><circle cx="32" cy="33" r="9" fill="#7EE3A0"/><circle cx="35" cy="30" r="2.6" fill="#0F1A15"/></svg>
+      <span>Kozjaryk</span>
+    </a>
+    <nav class="nav" data-ia="nav.label" aria-label="Разделы сайта">
+      <a href="#demo" data-i="nav.demo">Демо</a>
+      <a href="#device" data-i="nav.device">Устройство</a>
+      <a href="#price" data-i="nav.price">Цена</a>
+      <a href="#partners" data-i="nav.partners">Партнёрам</a>
+    </nav>
+    <div class="langs" id="langs" role="group" data-ia="a11y.lang" aria-label="Язык сайта">
+      <button type="button" data-l="kk" aria-pressed="false" lang="kk">ҚАЗ</button>
+      <button type="button" data-l="ru" aria-pressed="true" lang="ru">РУС</button>
+      <button type="button" data-l="en" aria-pressed="false" lang="en">ENG</button>
+    </div>
+    <button type="button" class="a11yb" id="a11yb" aria-expanded="false" aria-controls="a11yp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5m0 0l-3.5 6.5M12 15l3.5 6.5"/></svg>
+      <span class="t" data-i="a11y.open">Доступность</span>
+    </button>
+  </div>
+
+  <!-- Accessibility panel -->
+  <div class="panel tone-light" id="a11yp" role="region" aria-labelledby="a11yt" hidden>
+    <h2 id="a11yt" data-i="a11y.title">Настройки доступности</h2>
+    <div class="pgroup" role="group" aria-labelledby="g-size">
+      <h3 id="g-size" data-i="a11y.size">Размер текста</h3>
+      <div class="seg">
+        <button type="button" data-set="z" data-v="1">100%</button>
+        <button type="button" data-set="z" data-v="1.25">125%</button>
+        <button type="button" data-set="z" data-v="1.5">150%</button>
+        <button type="button" data-set="z" data-v="2">200%</button>
+      </div>
+    </div>
+    <div class="pgroup" role="group" aria-labelledby="g-theme">
+      <h3 id="g-theme" data-i="a11y.theme">Оформление</h3>
+      <div class="seg">
+        <button type="button" data-set="theme" data-v="auto" data-i="a11y.tAuto">Авто</button>
+        <button type="button" data-set="theme" data-v="light" data-i="a11y.tLight">Светлое</button>
+        <button type="button" data-set="theme" data-v="dark" data-i="a11y.tDark">Тёмное</button>
+        <button type="button" data-set="theme" data-v="hc" data-i="a11y.tHC">Контраст</button>
+      </div>
+    </div>
+    <div class="pgroup" role="group" aria-labelledby="g-sp">
+      <h3 id="g-sp" data-i="a11y.spacing">Интервал между буквами</h3>
+      <div class="seg">
+        <button type="button" data-set="sp" data-v="0" data-i="a11y.spN">Обычный</button>
+        <button type="button" data-set="sp" data-v="1" data-i="a11y.spW">Увеличенный</button>
+      </div>
+    </div>
+    <div class="pgroup" role="group" aria-labelledby="g-mo">
+      <h3 id="g-mo" data-i="a11y.motion">Анимации</h3>
+      <div class="seg">
+        <button type="button" data-set="mo" data-v="1" data-i="a11y.mOn">Включены</button>
+        <button type="button" data-set="mo" data-v="0" data-i="a11y.mOff">Выключены</button>
+      </div>
+    </div>
+    <div class="pfoot">
+      <button type="button" class="btn small" id="guide" data-i="a11y.guide">Послушать о сайте</button>
+      <button type="button" class="btn small line" id="helpb" aria-haspopup="dialog" data-i="a11y.help">Как пользоваться</button>
+      <button type="button" class="btn small line" id="reset" data-i="a11y.reset">Сбросить</button>
+    </div>
+    <p class="pmsg" id="pmsg" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HERO ============ -->
+<section class="hero tone-dark" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-i="hero.eyebrow">Носимый ИИ-помощник · концепт</span>
+      <h1 id="h-hero"><span data-i="hero.h1a">Нажмите —</span> <span class="hl" data-i="hero.h1b">и мир заговорит.</span></h1>
+      <p class="lead" data-i="hero.sub">Kozjaryk — кулон с камерой для людей со слабым зрением. Он читает вывески, узнаёт купюры и подсказывает дорогу — на казахском, русском и английском.</p>
+      <div class="cta">
+        <a class="btn" href="#demo">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <span data-i="hero.cta1">Попробовать демо</span>
+        </a>
+        <a class="btn line" href="#join" data-i="hero.cta2">Встать в лист ожидания</a>
+      </div>
+      <ul class="facts">
+        <li><b>$129</b><span data-i="hero.f1t">предварительная цена</span></li>
+        <li><b data-i="hero.f2">3 языка</b><span>қаз · рус · eng</span></li>
+        <li><b data-i="hero.f3">1 кнопка</b><span data-i="hero.f3t">без экрана</span></li>
+      </ul>
+    </div>
+    <figure class="shot" id="shot">
+      <span class="halo" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span>
+      <img src="data:image/webp;base64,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" width="519" height="1000" data-ialt="hero.alt" alt="Кулон Kozjaryk на шнурке: светло-серый корпус, камера сверху, крупная кнопка внизу" fetchpriority="high" decoding="async">
+      <figcaption data-i="hero.note">3D-визуализация концепта</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="tone-light" id="problem" aria-labelledby="h-prob">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" data-i="prob.eyebrow">Проблема</span>
+      <h2 id="h-prob" data-i="prob.h2">Очки не возвращают зрение, которое забрала болезнь</h2>
+      <p class="lead" data-i="prob.p">При глаукоме, диабетической ретинопатии и возрастной макулодистрофии повреждены сетчатка или зрительный нерв. Линзы тут бессильны, и простые дела требуют чужой помощи.</p>
+      <p class="src why"><a href="https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment" data-i="prob.s3">Источник: ВОЗ</a></p>
+    </div>
+    <div class="grid3 stats">
+      <article class="card stat rv">
+        <b>≈20 000</b>
+        <p data-i="prob.n1t">человек с инвалидностью по зрению в Казахстане</p>
+        <a class="src" href="https://www.undp.org/node/369606" data-i="prob.s1">Источник: ПРООН</a>
+      </article>
+      <article class="card stat rv">
+        <b>49 272</b>
+        <p data-i="prob.n2t">читателя у специальных библиотек для незрячих и слабовидящих</p>
+        <a class="src" href="https://oq.gov.kz/qazalemnews/497" data-i="prob.s2">Источник: oq.gov.kz</a>
+      </article>
+      <article class="card stat rv">
+        <b>4</b>
+        <p data-i="prob.n3t">ежедневные задачи трудно решить без помощи: вывеска, деньги, лекарство, автобус</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMO ============ -->
+<section class="tone-dark center" id="demo" aria-labelledby="h-demo">
+  <div class="wrap">
+    <span class="eyebrow" data-i="demo.eyebrow">Демо</span>
+    <h2 id="h-demo" data-i="demo.h2">Попробуйте прямо сейчас</h2>
+    <p class="lead" data-i="demo.lead">Иллюстрация того, как Kozjaryk отвечает на вопросы. Работает прямо в браузере, со звуком.</p>
+    <div class="stage rv" id="stage">
+      <svg viewBox="0 0 400 250" role="img" data-ia="demo.svg" aria-label="Размытая уличная сцена: аптека, автобус и купюра" aria-describedby="svd">
+        <g class="scene">
+          <rect width="400" height="250" fill="#2a6f91"/>
+          <rect y="196" width="400" height="54" fill="#2f4a56"/>
+          <rect x="14" y="36" width="190" height="166" fill="#e7d3a3"/>
+          <rect x="24" y="50" width="170" height="32" rx="6" fill="#0b7a5a"/>
+          <text x="109" y="72" font-size="14" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif">ДӘРІХАНА · АПТЕКА</text>
+          <rect x="36" y="110" width="48" height="92" fill="#7a4a2b"/>
+          <rect x="108" y="112" width="72" height="44" fill="#bfe6f7"/>
+          <rect x="222" y="104" width="164" height="84" rx="12" fill="#e0a21b"/>
+          <rect x="232" y="116" width="34" height="26" fill="#bfe6f7"/><rect x="274" y="116" width="34" height="26" fill="#bfe6f7"/><rect x="316" y="116" width="34" height="26" fill="#bfe6f7"/>
+          <rect x="232" y="84" width="48" height="18" rx="4" fill="#1d1d1f"/>
+          <text x="256" y="98" font-size="13" font-weight="700" text-anchor="middle" fill="#ffb800" font-family="Inter,Arial,sans-serif">92</text>
+          <circle cx="258" cy="190" r="13" fill="#1d1d1f"/><circle cx="352" cy="190" r="13" fill="#1d1d1f"/>
+          <rect x="150" y="214" width="100" height="26" rx="4" fill="#7fb77e"/>
+          <text x="200" y="233" font-size="15" font-weight="700" text-anchor="middle" fill="#1d3b1c" font-family="Inter,Arial,sans-serif">5000 ₸</text>
+        </g>
+        <g fill="none" stroke="#F2B33D" stroke-width="3">
+          <rect class="tag" data-k="door" x="32" y="106" width="56" height="100" rx="4"/>
+          <rect class="tag" data-k="sign" x="20" y="46" width="178" height="40" rx="8"/>
+          <rect class="tag" data-k="bus" x="218" y="80" width="172" height="114" rx="14"/>
+          <rect class="tag" data-k="note" x="146" y="210" width="108" height="34" rx="6"/>
+        </g>
+      </svg>
+      <p class="sr" id="svd" data-i="demo.desc">Схема улицы: слева аптека с зелёной вывеской и коричневой дверью, справа жёлтый автобус с номером 92, внизу купюра в пять тысяч тенге. Сначала изображение размыто, после вопроса нужный предмет становится чётким и обводится жёлтой рамкой.</p>
+      <div class="dpad">
+        <p class="hint" data-i="demo.hint">Так видит улицу человек со слабым зрением. Задайте вопрос:</p>
+        <div class="chips" id="qs" role="group" data-ia="demo.qlabel" aria-label="Вопросы">
+          <button type="button" data-q="0" aria-pressed="false" data-i="demo.q1">Что впереди?</button>
+          <button type="button" data-q="1" aria-pressed="false" data-i="demo.q2">Прочитай вывеску</button>
+          <button type="button" data-q="2" aria-pressed="false" data-i="demo.q3">Какой автобус?</button>
+          <button type="button" data-q="3" aria-pressed="false" data-i="demo.q4">Сколько денег?</button>
+          <button type="button" data-q="4" aria-pressed="false" data-i="demo.q5">Что под ногами?</button>
+        </div>
+        <p class="answer" id="ans" aria-live="polite"><span id="anst"></span> <span class="sr" id="svs"></span></p>
+        <div class="vib" aria-hidden="true">
+          <div class="vp" data-d="l"><span class="dots"><i></i></span><span><b data-i="demo.vl">Налево</b> · <span data-i="demo.pl">1 короткий импульс</span></span></div>
+          <div class="vp" data-d="r"><span class="dots"><i></i><i></i></span><span><b data-i="demo.vr">Направо</b> · <span data-i="demo.pr">2 коротких</span></span></div>
+          <div class="vp" data-d="s"><span class="dots"><i class="long"></i></span><span><b data-i="demo.vs">Стоп</b> · <span data-i="demo.ps">длинный</span></span></div>
+        </div>
+        <p class="vst" id="vst" aria-live="polite"></p>
+        <div class="row" role="group" data-ia="demo.str" aria-label="Сила вибрации">
+          <span class="lab" data-i="demo.str">Сила вибрации</span>
+          <button type="button" class="pill" data-sg="0" aria-pressed="false" data-i="demo.s1">Слабая</button>
+          <button type="button" class="pill" data-sg="1" aria-pressed="true" data-i="demo.s2">Средняя</button>
+          <button type="button" class="pill" data-sg="2" aria-pressed="false" data-i="demo.s3">Сильная</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn small" id="speak">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+            <span data-i="demo.speak">Озвучить ответ</span>
+          </button>
+        </div>
+        <div class="row" role="group" data-ia="demo.ex" aria-label="Пример ответа на языке:">
+          <span class="lab" data-i="demo.ex">Пример ответа на языке:</span>
+          <button type="button" class="pill" data-ex="kk" lang="kk">Қазақша</button>
+          <button type="button" class="pill" data-ex="ru" lang="ru">Русский</button>
+          <button type="button" class="pill" data-ex="en" lang="en">English</button>
+        </div>
+        <p class="sp" id="sp" role="status" aria-live="polite"></p>
+        <p class="cap" data-i="demo.cap">Иллюстрация: так может звучать ответ Kozjaryk. На телефонах вибрация настоящая, на компьютере её заменяет тихий звук слева или справа.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONE BUTTON ============ -->
+<section class="tone-light" id="control" aria-labelledby="h-ctl">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" data-i="ctl.eyebrow">Управление</span>
+      <h2 id="h-ctl" data-i="ctl.h2">Одна кнопка — три действия</h2>
+      <p class="lead" data-i="ctl.p">Кнопку легко найти на ощупь: она крупная, с выпуклой точкой в центре. Экран не нужен.</p>
+    </div>
+    <div class="ctl">
+      <div class="acts rv" role="group" data-ia="ctl.h2" aria-label="Одна кнопка — три действия">
+        <button type="button" class="act" data-act="1">
+          <span class="ic" aria-hidden="true"><i></i></span>
+          <b data-i="ctl.c1">1 нажатие</b>
+          <span data-i="ctl.c1t">Прочитать текст и описать, что впереди</span>
+        </button>
+        <button type="button" class="act" data-act="2">
+          <span class="ic" aria-hidden="true"><i></i><i></i></span>
+          <b data-i="ctl.c2">2 нажатия</b>
+          <span data-i="ctl.c2t">Узнать купюры и сумму</span>
+        </button>
+        <button type="button" class="act" data-act="3">
+          <span class="ic" aria-hidden="true"><i class="hold"></i></span>
+          <b data-i="ctl.c3">Удержание</b>
+          <span data-i="ctl.c3t">Задать вопрос голосом</span>
+        </button>
+      </div>
+      <div class="simbox rv">
+        <h3 data-i="ctl.tryh">Попробуйте сами</h3>
+        <p data-i="ctl.tryp">Нажмите кнопку на кулоне один раз, дважды или удерживайте. С клавиатуры — Enter или пробел.</p>
+        <div class="pend" id="pend">
+          <span class="lens" aria-hidden="true"></span>
+          <span class="led" aria-hidden="true"></span>
+          <button type="button" class="simbtn" id="simbtn" data-ia="ctl.sim" aria-label="Кнопка кулона"></button>
+        </div>
+        <p class="simout" id="simout" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="tone-soft" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" data-i="how.eyebrow">Как это работает</span>
+      <h2 id="h-how" data-i="how.h2">От вопроса до ответа — пара секунд</h2>
+    </div>
+    <div class="howcard how rv" id="howbox" data-s="0">
+      <svg viewBox="0 0 800 210" aria-hidden="true">
+        <g class="nd n0"><rect x="56" y="42" width="70" height="128" rx="35"/><circle class="lit" cx="91" cy="80" r="13"/><circle cx="91" cy="132" r="14" fill="#2B3F34"/></g>
+        <path class="ln l0" d="M140 106H292"/>
+        <g class="nd n1"><rect x="298" y="40" width="96" height="132" rx="18"/><path class="lit" d="M346 82l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/></g>
+        <path class="ln l1" d="M406 106C470 106 490 58 560 58"/>
+        <path class="ln l1" d="M406 106C470 106 490 156 560 156"/>
+        <g class="nd n2"><circle cx="600" cy="58" r="30"/><circle class="lit" cx="600" cy="58" r="8"/></g>
+        <path class="wave w2" d="M646 40q14 18 0 36"/><path class="wave w2" d="M664 30q22 28 0 56"/>
+        <g class="nd n3"><rect x="575" y="124" width="50" height="66" rx="25"/></g>
+        <path class="wave w3" d="M558 140l-8 8 8 8-8 8"/><path class="wave w3" d="M642 140l8 8-8 8 8 8"/>
+      </svg>
+      <ol class="steps" id="steps">
+        <li><button type="button" data-st="0" aria-pressed="true" data-i="how.s1">Нажали кнопку — кулон снимает</button></li>
+        <li><button type="button" data-st="1" aria-pressed="false" data-i="how.s2">Телефон и ИИ понимают сцену</button></li>
+        <li><button type="button" data-st="2" aria-pressed="false" data-i="how.s3">Ответ звучит в наушнике</button></li>
+        <li><button type="button" data-st="3" aria-pressed="false" data-i="how.s4">Вибрация подсказывает поворот</button></li>
+      </ol>
+      <div class="howctl">
+        <button type="button" class="pill" id="hplay"></button>
+        <p data-i="how.note">Концептуальная анимация, не запись реального устройства.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEO (shown when CONFIG.videoId is set) ============ -->
+<section class="tone-dark center" id="vid" hidden aria-labelledby="h-vid">
+  <div class="wrap">
+    <h2 id="h-vid" data-i="vid.h2">Видео</h2>
+    <div class="vwrap"><iframe id="vf" data-ititle="vid.title" title="Видео-демо Kozjaryk" loading="lazy" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<!-- ============ INSIDE ============ -->
+<section class="tone-dark" id="device" aria-labelledby="h-dev">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" data-i="inside.eyebrow">Устройство</span>
+      <h2 id="h-dev" data-i="inside.h2">Что внутри кулона</h2>
+      <p class="lead" data-i="inside.p">Кулон снимает, слушает и вибрирует, а вычисления делает смартфон. Поэтому кулон лёгкий и недорогой.</p>
+    </div>
+    <figure class="inside rv">
+      <img src="data:image/webp;base64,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" width="1600" height="900" loading="lazy" decoding="async" data-ialt="inside.alt" alt="Кулон Kozjaryk по слоям, слева направо, на чёрном фоне">
+      <figcaption>
+        <ol class="layers">
+          <li data-i="inside.l1">Корпус</li>
+          <li data-i="inside.l2">Прозрачный корпус</li>
+          <li data-i="inside.l3">Плата</li>
+          <li data-i="inside.l4">Батарея и вибромотор</li>
+          <li data-i="inside.l5">Детали</li>
+        </ol>
+        <p class="note" data-i="inside.note">3D-визуализация концепта, не точная схема платы.</p>
+      </figcaption>
+    </figure>
+    <div class="grid4 parts">
+      <article class="card rv"><h3 data-i="inside.b1">Корпус</h3><ul><li data-i="inside.b1a">Soft-touch, защита от дождя IP54</li><li data-i="inside.b1b">Защитное стекло над камерой</li><li data-i="inside.b1c">Магнитная клипса и шнурок</li></ul></article>
+      <article class="card rv"><h3 data-i="inside.b2">Плата</h3><ul><li data-i="inside.b2a">Камера 5 Мп с автофокусом</li><li data-i="inside.b2b">Два микрофона с шумоподавлением</li><li data-i="inside.b2c">ESP32-S3: Wi-Fi и Bluetooth</li><li data-i="inside.b2d">Светодиод: камера работает</li></ul></article>
+      <article class="card rv"><h3 data-i="inside.b3">Питание и вибрация</h3><ul><li data-i="inside.b3a">Аккумулятор на день работы</li><li data-i="inside.b3b">Зарядка через USB-C</li><li data-i="inside.b3c">Вибромотор: налево, направо, стоп</li></ul></article>
+      <article class="card rv"><h3 data-i="inside.b4">Смартфон</h3><ul><li data-i="inside.b4a">Распознаёт текст, деньги и сцены</li><li data-i="inside.b4b">Сложное — в облачный ИИ</li><li data-i="inside.b4c">Голос — в наушник с костной проводимостью</li></ul></article>
+    </div>
+    <details class="more">
+      <summary data-i="off.sum">Что работает без интернета (план)</summary>
+      <div class="body grid2">
+        <div><h3 data-i="off.l">На телефоне, без сети</h3><ul><li data-i="off.l1">Короткие тексты и вывески</li><li data-i="off.l2">Номинал купюр в тенге</li><li data-i="off.l3">Подсказки по сохранённому маршруту</li></ul></div>
+        <div><h3 data-i="off.c">Нужен интернет</h3><ul><li data-i="off.c1">Подробное описание сцены</li><li data-i="off.c2">Длинные тексты и инструкции к лекарствам</li><li data-i="off.c3">Время прибытия автобуса</li></ul></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="tone-light" id="compare" aria-labelledby="h-cmp">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" data-i="cmp.eyebrow">Сравнение</span>
+      <h2 id="h-cmp" data-i="cmp.h2">В разы доступнее аналогов</h2>
+    </div>
+    <div class="tablebox rv" role="region" aria-labelledby="cmpcap" tabindex="0">
+      <table>
+        <caption id="cmpcap" data-i="cmp.cap">Носимые помощники для людей со слабым зрением. Цены из открытых источников, ноябрь 2026.</caption>
+        <thead>
+          <tr><th scope="col" data-i="cmp.th1">Устройство</th><th scope="col" data-i="cmp.th4">Цена</th><th scope="col" data-i="cmp.th2">Форма</th><th scope="col" data-i="cmp.th3">Нужно носить очки</th></tr>
+        </thead>
+        <tbody>
+          <tr class="us"><th scope="row">Kozjaryk <span class="tag-us" data-i="cmp.us">наш проект</span></th><td class="num">$129</td><td data-i="cmp.fP">Кулон на груди</td><td data-i="cmp.no">Нет</td></tr>
+          <tr><th scope="row">Ray-Ban Meta</th><td class="num">$299</td><td data-i="cmp.fG">Умные очки</td><td data-i="cmp.yes">Да</td></tr>
+          <tr><th scope="row">Ally Solos</th><td class="num">$699</td><td data-i="cmp.fG">Умные очки</td><td data-i="cmp.yes">Да</td></tr>
+          <tr><th scope="row">Envision Glasses</th><td class="num">$2499</td><td data-i="cmp.fG">Умные очки</td><td data-i="cmp.yes">Да</td></tr>
+          <tr><th scope="row">OrCam MyEye</th><td class="num" data-i="cmp.pOr">от $4213</td><td data-i="cmp.fO">Камера на дужке очков</td><td data-i="cmp.yes">Да</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" data-i="cmp.note">Цена Kozjaryk предварительная: устройство на стадии концепта.</p>
+  </div>
+</section>
+
+<!-- ============ PRICE ============ -->
+<section class="tone-deep" id="price" aria-labelledby="h-price">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" data-i="price.eyebrow">Цена</span>
+      <h2 id="h-price" data-i="price.h2">Доступно — значит для всех</h2>
+    </div>
+    <div class="pricebox">
+      <div class="rv">
+        <p class="big">$129</p>
+        <p class="bigt" data-i="price.bigt">≈ 57 300 ₸ · предварительная цена</p>
+      </div>
+      <div class="rv">
+        <ul class="checks">
+          <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M9 14.5l3.2 3.2L19 11"/></svg><span data-i="price.p1">Рассрочка — около 4 800 ₸ в месяц на 12 месяцев</span></li>
+          <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M9 14.5l3.2 3.2L19 11"/></svg><span data-i="price.p2">Облачный ИИ: 3 месяца бесплатно, затем 2 000 ₸ в месяц</span></li>
+          <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M9 14.5l3.2 3.2L19 11"/></svg><span data-i="price.p3">Наушники с костной проводимостью — по желанию</span></li>
+          <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M9 14.5l3.2 3.2L19 11"/></svg><span data-i="price.p4">Для организаций — партии от 20 штук</span></li>
+          <li><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M9 14.5l3.2 3.2L19 11"/></svg><span data-i="price.p5">Цель — попасть в перечень технических средств реабилитации, чтобы кулон оплачивало государство</span></li>
+        </ul>
+        <a class="btn" href="#join" data-i="hero.cta2">Встать в лист ожидания</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFETY ============ -->
+<section class="tone-light" id="safety" aria-labelledby="h-safe">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" data-i="safe.eyebrow">Безопасность</span>
+      <h2 id="h-safe" data-i="safe.h2">Безопасность прежде всего</h2>
+    </div>
+    <div class="grid2 safe" style="margin-top:36px">
+      <article class="card rv">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5L2.8 19.5h18.4L12 3.5z"/><path d="M12 10v4.2M12 17h.01"/></svg></span>
+        <h3 data-i="safe.c1">Не замена трости</h3><p data-i="safe.c1t">Kozjaryk помогает, но не заменяет трость, собаку-проводника или сопровождающего. На дороге полагайтесь на привычные способы.</p>
+      </article>
+      <article class="card rv">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg></span>
+        <h3 data-i="safe.c2">ИИ признаёт сомнения</h3><p data-i="safe.c2t">Если уверенность низкая, система так и скажет, а не будет гадать. Опасности важнее описаний.</p>
+      </article>
+      <article class="card rv">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="3" width="8" height="18" rx="4"/><path d="M4 8v8M20 8v8"/></svg></span>
+        <h3 data-i="safe.c3">Сигнал не потеряется</h3><p data-i="safe.c3t">Сила вибрации настраивается, у каждого сигнала свой рисунок, а важное дублируется голосом.</p>
+      </article>
+      <article class="card rv">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
+        <h3 data-i="safe.c4">Приватность по умолчанию</h3><p data-i="safe.c4t">Камера включается только по нажатию кнопки, и в этот момент горит светодиод. Мы планируем не хранить кадры с лицами и документами.</p>
+      </article>
+    </div>
+    <details class="more">
+      <summary data-i="safe.lim">Известные ограничения</summary>
+      <div class="body"><ul><li data-i="safe.l1">Казахский голос: качество проверим с носителями языка, пока возможны ошибки.</li><li data-i="safe.l2">Городская среда: смешанные вывески, потёртые купюры, гололёд. Нужны тесты на реальных улицах.</li><li data-i="safe.l3">Батарея и вес: цель — целый день без нагрева, проверим на прототипе.</li><li data-i="safe.l4">Связь: базовые функции планируем на телефоне без интернета.</li></ul></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ ROADMAP + TEAM ============ -->
+<section class="tone-soft" id="road" aria-labelledby="h-road">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow" data-i="road.eyebrow">Дорожная карта</span>
+      <h2 id="h-road" data-i="road.h2">Где мы сейчас</h2>
+    </div>
+    <ol class="road rv">
+      <li class="now"><span class="badge" data-i="road.now">Сейчас</span><h3 data-i="road.t1">Прототип</h3><p data-i="road.d1">Собираем кулон и снимаем демо-видео</p></li>
+      <li><h3 data-i="road.t2">Тесты</h3><p data-i="road.d2">Проверяем с людьми со слабым зрением</p></li>
+      <li><h3 data-i="road.t3">Пилот</h3><p data-i="road.d3">С обществом слепых и клиниками</p></li>
+      <li><h3 data-i="road.t4">Приложение</h3><p data-i="road.d4">Своё приложение и работа без интернета</p></li>
+      <li><h3 data-i="road.t5">Масштаб</h3><p data-i="road.d5">Сертификация и перечень средств реабилитации</p></li>
+    </ol>
+
+    <div class="team rv">
+      <span class="eyebrow" data-i="team.eyebrow">Команда</span>
+      <h2 data-i="team.h2">Кто делает Kozjaryk</h2>
+      <div class="grid2">
+        <article class="card member"><span class="ava" aria-hidden="true">ЖӘ</span><h3>Жұмаш Әділ Серікұлы</h3></article>
+        <article class="card member"><span class="ava" aria-hidden="true">ЕН</span><h3>Ерсаин Назар Айбарұлы</h3></article>
+      </div>
+      <p class="hire" data-i="team.hire">Ищем в команду инженера-электронщика, специалиста по ИИ и консультанта из сообщества незрячих.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="tone-light" id="faq" aria-labelledby="h-faq">
+  <div class="wrap faqgrid">
+    <div class="rv">
+      <span class="eyebrow" data-i="faq.eyebrow">Вопросы</span>
+      <h2 id="h-faq" data-i="faq.h2">Частые вопросы</h2>
+    </div>
+    <div class="faq">
+      <details class="more"><summary data-i="faq.q1">Заменяет ли кулон трость?</summary><div class="body"><p data-i="faq.a1">Нет. Он помогает читать и ориентироваться по маршруту, но не обходит препятствия. Трость, собака-проводник и сопровождающий остаются главными.</p></div></details>
+      <details class="more"><summary data-i="faq.q2">Камера снимает всё подряд?</summary><div class="body"><p data-i="faq.a2">Нет. Камера включается только по нажатию кнопки, и в этот момент горит светодиод.</p></div></details>
+      <details class="more"><summary data-i="faq.q3">Нужен ли смартфон?</summary><div class="body"><p data-i="faq.a3">Да. Кулон связывается с телефоном по Bluetooth и Wi-Fi: телефон распознаёт сцену и озвучивает ответ.</p></div></details>
+      <details class="more"><summary data-i="faq.q4">Работает ли без интернета?</summary><div class="body"><p data-i="faq.a4">Короткие тексты и купюры мы планируем распознавать на телефоне без интернета. Подробное описание сцены требует сети.</p></div></details>
+      <details class="more"><summary data-i="faq.q5">Когда можно купить?</summary><div class="body"><p data-i="faq.a5">Сейчас мы собираем прототип. Оставьте контакт в листе ожидания — сообщим о пилоте и старте продаж.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORIES (shown only with real quotes in CONFIG.stories) ============ -->
+<section class="tone-soft center" id="stories" hidden aria-labelledby="h-st">
+  <div class="wrap">
+    <h2 id="h-st" data-i="st.h2">Истории тестирования</h2>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<!-- ============ PARTNERS ============ -->
+<section class="tone-soft center" id="partners" aria-labelledby="h-part">
+  <div class="wrap">
+    <span class="eyebrow" data-i="part.eyebrow">Партнёрам</span>
+    <h2 id="h-part" data-i="part.h2">Ищем партнёров для пилота</h2>
+    <p class="lead" data-i="part.p">Общества слепых и слабовидящих, клиники, фонды, университеты: давайте проверим Kozjaryk вместе.</p>
+    <p style="margin-top:28px"><a class="btn" href="#pdet" id="partnerbtn" data-i="part.btn">Стать партнёром</a></p>
+    <details class="more pform" id="pdet">
+      <summary data-i="part.form">Предложить сотрудничество</summary>
+      <form id="pf" novalidate>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="f"><span data-i="part.org">Организация</span><input type="text" name="org" autocomplete="organization" aria-describedby="perr" required></label>
+        <label class="f"><span data-i="part.type">Тип организации</span>
+          <select name="ot"><option data-i="part.t1">Общество слепых и слабовидящих</option><option data-i="part.t2">Клиника</option><option data-i="part.t3">Фонд</option><option data-i="part.t4">Университет или лаборатория</option><option data-i="part.t5">Другое</option></select>
+        </label>
+        <fieldset><legend data-i="part.offer">Что вы можете предложить?</legend>
+          <label class="chk"><input type="checkbox" name="of" value="pilot"><span data-i="part.o1">Площадку для пилота</span></label>
+          <label class="chk"><input type="checkbox" name="of" value="expertise"><span data-i="part.o2">Экспертизу</span></label>
+          <label class="chk"><input type="checkbox" name="of" value="funding"><span data-i="part.o3">Финансирование</span></label>
+        </fieldset>
+        <label class="f"><span data-i="join.email">Эл. почта</span><input name="pem" type="email" autocomplete="email" inputmode="email" aria-describedby="perr" required></label>
+        <label class="f"><span data-i="part.msg">Комментарий (необязательно)</span><textarea name="pm" rows="3"></textarea></label>
+        <div class="chk"><input type="checkbox" id="pag" name="pag" aria-describedby="perr"><div><label for="pag" data-i="join.consent">Согласен на обработку моих персональных данных в соответствии с Законом РК «О персональных данных и их защите».</label> <button type="button" class="lk" id="polb2" aria-haspopup="dialog" data-i="join.pol">Политика конфиденциальности</button></div></div>
+        <p class="err" id="perr" role="alert"></p>
+        <button class="btn" type="submit" data-i="part.submit">Отправить предложение</button>
+      </form>
+      <p class="ok" id="pok" hidden role="status" tabindex="-1"></p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ WAITLIST ============ -->
+<section class="tone-dark center" id="join" aria-labelledby="h-join">
+  <div class="wrap">
+    <span class="eyebrow" data-i="join.eyebrow">Ранний доступ</span>
+    <h2 id="h-join" data-i="join.h2">Узнайте первыми о пилоте</h2>
+    <p class="lead" data-i="join.p" style="margin-bottom:32px">Оставьте контакт — напишем, когда начнутся тесты и продажи. Без спама.</p>
+    <form id="wl" novalidate>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="f"><span data-i="join.name">Имя</span><input type="text" name="nm" autocomplete="name" aria-describedby="err" required></label>
+      <label class="f"><span data-i="join.email">Эл. почта</span><input name="em" type="email" autocomplete="email" inputmode="email" aria-describedby="err" required></label>
+      <label class="f"><span data-i="join.role">Кто вы?</span>
+        <select name="rl"><option data-i="join.r1">Человек со слабым зрением</option><option data-i="join.r2">Родственник</option><option data-i="join.r3">Специалист</option><option data-i="join.r4">Организация-партнёр</option></select>
+      </label>
+      <div class="chk"><input type="checkbox" id="ag" name="ag" aria-describedby="err"><div><label for="ag" data-i="join.consent">Согласен на обработку моих персональных данных в соответствии с Законом РК «О персональных данных и их защите».</label> <button type="button" class="lk" id="polb" aria-haspopup="dialog" data-i="join.pol">Политика конфиденциальности</button></div></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit" data-i="join.submit">Записаться</button>
+    </form>
+    <p class="ok" id="okb" hidden role="status" tabindex="-1"></p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="tone-deep">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#main" style="margin-bottom:14px;display:inline-flex" data-ia="nav.home" aria-label="Kozjaryk — на главную">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#16241D"/><path d="M10 33Q32 10 54 33Q32 56 10 33Z" fill="none" stroke="#7EE3A0" stroke-width="4.5" stroke-linejoin="round"/><circle cx="32" cy="33" r="9" fill="#7EE3A0"/><circle cx="35" cy="30" r="2.6" fill="#0F1A15"/></svg>
+        <span>Kozjaryk</span>
+      </a>
+      <p data-i="foot.about">Kozjaryk — концепт носимого помощника для людей со слабым зрением. 3D-изображения — визуализация концепта.</p>
+    </div>
+    <div>
+      <h2 data-i="foot.src">Источники</h2>
+      <ul>
+        <li><a href="https://www.undp.org/node/369606" data-i="foot.sr1">ПРООН в Казахстане: люди с инвалидностью</a></li>
+        <li><a href="https://oq.gov.kz/qazalemnews/497" data-i="foot.sr2">Специальные библиотеки для незрячих — oq.gov.kz</a></li>
+        <li><a href="https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment" data-i="foot.sr3">ВОЗ: слепота и нарушения зрения</a></li>
+        <li><a href="https://www.orcam.com/en-ca/orcam-myeye-wifom-new" data-i="foot.sr4">OrCam MyEye — цена</a></li>
+        <li><a href="https://support.letsenvision.com/hc/en-us/articles/18901724589585" data-i="foot.sr5">Envision Glasses — цена</a></li>
+        <li><a href="https://getcoai.com/news/envision-and-solos-launch-399-ai-glasses-for-blind-users/" data-i="foot.sr6">Ally Solos и Ray-Ban Meta — цены (CO/AI)</a></li>
+      </ul>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Kozjaryk</span>
+      <button type="button" class="lk" id="polb3" aria-haspopup="dialog" data-i="join.pol">Политика конфиденциальности</button>
+      <a href="#top" data-i="foot.top">Наверх</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Privacy modal -->
+<dialog id="pol" class="tone-light" aria-labelledby="pt">
+  <h2 id="pt" data-i="pol.title">Политика конфиденциальности</h2>
+  <p id="polop" data-i="pol.op">Оператор данных: {op}.</p>
+  <p id="polp1" data-i="pol.p1">Мы собираем имя, почту и роль, чтобы сообщить о пилоте и новостях проекта, и не передаём их третьим лицам без вашего согласия. Сейчас форма демонстрационная: данные остаются только в вашем браузере. После запуска сервера данные будут обрабатываться в соответствии с Законом РК «О персональных данных и их защите». Вы можете запросить доступ, исправление или удаление данных и отозвать согласие: [email для обращений].</p>
+  <p data-i="pol.p2">В будущем продукте камера и микрофон включаются только по нажатию кнопки. Мы планируем шифрование при передаче данных в облако.</p>
+  <button type="button" class="btn" id="polx" data-i="a11y.close">Закрыть</button>
+</dialog>
+
+<!-- Site help modal -->
+<dialog id="help" class="tone-light" aria-labelledby="ht">
+  <h2 id="ht" data-i="help.title">Как пользоваться сайтом</h2>
+  <ul><li data-i="help.k">Клавиатура: Tab и Shift+Tab переходят между элементами, Enter или пробел нажимают кнопки, Esc закрывает окна.</li><li data-i="help.a">Кнопка «Доступность» вверху: размер текста до 200%, контраст, тёмное оформление, интервал между буквами и отключение анимаций.</li><li data-i="help.v">VoiceOver (iPhone): проводите пальцем вправо и влево, двойное касание нажимает кнопку.</li><li data-i="help.t">TalkBack (Android): так же, проводите вправо и влево, двойное касание нажимает.</li><li data-i="help.n">NVDA и JAWS (Windows): клавиша H переходит по заголовкам, Tab — по кнопкам и полям.</li><li data-i="help.g">Или нажмите «Послушать о сайте»: голос расскажет, как здесь всё устроено.</li></ul>
+  <button type="button" class="btn" id="helpx" data-i="a11y.close">Закрыть</button>
+</dialog>
+
+<script type="application/json" id="i18n">{
+ "ru": {
+  "title": "Kozjaryk — кулон, который читает мир вслух",
+  "desc": "Носимый ИИ-помощник для людей со слабым зрением: читает вывески, узнаёт купюры и подсказывает дорогу на казахском, русском и английском. $129.",
+  "nav": {
+   "home": "Kozjaryk — на главную",
+   "label": "Разделы сайта",
+   "demo": "Демо",
+   "device": "Устройство",
+   "price": "Цена",
+   "partners": "Партнёрам"
+  },
+  "a11y": {
+   "skip": "Перейти к содержанию",
+   "lang": "Язык сайта",
+   "open": "Доступность",
+   "title": "Настройки доступности",
+   "size": "Размер текста",
+   "theme": "Оформление",
+   "tAuto": "Авто",
+   "tLight": "Светлое",
+   "tDark": "Тёмное",
+   "tHC": "Контраст",
+   "spacing": "Интервал между буквами",
+   "spN": "Обычный",
+   "spW": "Увеличенный",
+   "motion": "Анимации",
+   "mOn": "Включены",
+   "mOff": "Выключены",
+   "guide": "Послушать о сайте",
+   "help": "Как пользоваться",
+   "reset": "Сбросить",
+   "close": "Закрыть",
+   "applied": "Настройки применены."
+  },
+  "hero": {
+   "eyebrow": "Носимый ИИ-помощник · концепт",
+   "h1a": "Нажмите —",
+   "h1b": "и мир заговорит.",
+   "sub": "Kozjaryk — кулон с камерой для людей со слабым зрением. Он читает вывески, узнаёт купюры и подсказывает дорогу — на казахском, русском и английском.",
+   "cta1": "Попробовать демо",
+   "cta2": "Встать в лист ожидания",
+   "f1t": "предварительная цена",
+   "f2": "3 языка",
+   "f3": "1 кнопка",
+   "f3t": "без экрана",
+   "alt": "Кулон Kozjaryk на шнурке: светло-серый корпус, камера сверху, крупная кнопка внизу",
+   "note": "3D-визуализация концепта"
+  },
+  "prob": {
+   "eyebrow": "Проблема",
+   "h2": "Очки не возвращают зрение, которое забрала болезнь",
+   "p": "При глаукоме, диабетической ретинопатии и возрастной макулодистрофии повреждены сетчатка или зрительный нерв. Линзы тут бессильны, и простые дела требуют чужой помощи.",
+   "s1": "Источник: ПРООН",
+   "s2": "Источник: oq.gov.kz",
+   "s3": "Источник: ВОЗ",
+   "n1t": "человек с инвалидностью по зрению в Казахстане",
+   "n2t": "читателя у специальных библиотек для незрячих и слабовидящих",
+   "n3t": "ежедневные задачи трудно решить без помощи: вывеска, деньги, лекарство, автобус"
+  },
+  "demo": {
+   "eyebrow": "Демо",
+   "h2": "Попробуйте прямо сейчас",
+   "lead": "Иллюстрация того, как Kozjaryk отвечает на вопросы. Работает прямо в браузере, со звуком.",
+   "svg": "Размытая уличная сцена: аптека, автобус и купюра",
+   "desc": "Схема улицы: слева аптека с зелёной вывеской и коричневой дверью, справа жёлтый автобус с номером 92, внизу купюра в пять тысяч тенге. Сначала изображение размыто, после вопроса нужный предмет становится чётким и обводится жёлтой рамкой.",
+   "hint": "Так видит улицу человек со слабым зрением. Задайте вопрос:",
+   "qlabel": "Вопросы",
+   "q1": "Что впереди?",
+   "q2": "Прочитай вывеску",
+   "q3": "Какой автобус?",
+   "q4": "Сколько денег?",
+   "q5": "Что под ногами?",
+   "a1": "Впереди аптека. Дверь слева, три шага. Справа остановка, подъезжает автобус.",
+   "a2": "На вывеске: «Дәріхана — Аптека».",
+   "a3": "Подъезжает автобус номер 92. Он остановится справа.",
+   "a4": "В руке купюра: пять тысяч тенге.",
+   "a5": "Не уверен: изображение слишком размытое. Остановитесь и проверьте путь тростью.",
+   "hl1": "На схеме выделены дверь аптеки слева и автобус справа.",
+   "hl2": "На схеме выделена вывеска аптеки.",
+   "hl3": "На схеме выделен автобус номер 92 справа.",
+   "hl4": "На схеме выделена купюра внизу.",
+   "hl5": "На схеме ничего не выделено: ответ осторожный.",
+   "idle": "Выберите вопрос.",
+   "vib": "Вибрация кулона",
+   "vl": "Налево",
+   "vr": "Направо",
+   "vs": "Стоп",
+   "pl": "1 короткий импульс",
+   "pr": "2 коротких",
+   "ps": "длинный",
+   "vw": "Кулон ждёт вопроса.",
+   "str": "Сила вибрации",
+   "s1": "Слабая",
+   "s2": "Средняя",
+   "s3": "Сильная",
+   "speak": "Озвучить ответ",
+   "ask": "Сначала выберите вопрос.",
+   "nosp": "Озвучка недоступна в этом браузере.",
+   "nov": "На этом устройстве нет голоса для выбранного языка. Ответ можно прочитать на экране.",
+   "nov2": "На устройстве нет голоса для этого языка. Читаю на русском.",
+   "err": "Не удалось озвучить ответ. Прочитайте его на экране.",
+   "ex": "Пример ответа на языке:",
+   "cap": "Иллюстрация: так может звучать ответ Kozjaryk. На телефонах вибрация настоящая, на компьютере её заменяет тихий звук слева или справа."
+  },
+  "ctl": {
+   "eyebrow": "Управление",
+   "h2": "Одна кнопка — три действия",
+   "p": "Кнопку легко найти на ощупь: она крупная, с выпуклой точкой в центре. Экран не нужен.",
+   "c1": "1 нажатие",
+   "c1t": "Прочитать текст и описать, что впереди",
+   "c2": "2 нажатия",
+   "c2t": "Узнать купюры и сумму",
+   "c3": "Удержание",
+   "c3t": "Задать вопрос голосом",
+   "tryh": "Попробуйте сами",
+   "tryp": "Нажмите кнопку на кулоне один раз, дважды или удерживайте. С клавиатуры — Enter или пробел.",
+   "sim": "Кнопка кулона",
+   "r1": "Одно нажатие: читаю, что впереди.",
+   "r2": "Два нажатия: считаю деньги.",
+   "r3": "Удержание: слушаю ваш вопрос…",
+   "r3e": "Вопрос отправлен.",
+   "idle": "Кулон готов."
+  },
+  "how": {
+   "eyebrow": "Как это работает",
+   "h2": "От вопроса до ответа — пара секунд",
+   "s1": "Нажали кнопку — кулон снимает",
+   "s2": "Телефон и ИИ понимают сцену",
+   "s3": "Ответ звучит в наушнике",
+   "s4": "Вибрация подсказывает поворот",
+   "note": "Концептуальная анимация, не запись реального устройства.",
+   "pause": "Пауза",
+   "play": "Запустить"
+  },
+  "vid": {
+   "h2": "Видео",
+   "title": "Видео-демо Kozjaryk"
+  },
+  "inside": {
+   "eyebrow": "Устройство",
+   "h2": "Что внутри кулона",
+   "p": "Кулон снимает, слушает и вибрирует, а вычисления делает смартфон. Поэтому кулон лёгкий и недорогой.",
+   "alt": "Кулон Kozjaryk по слоям, слева направо, на чёрном фоне",
+   "l1": "Корпус",
+   "l2": "Прозрачный корпус",
+   "l3": "Плата",
+   "l4": "Батарея и вибромотор",
+   "l5": "Детали",
+   "note": "3D-визуализация концепта, не точная схема платы.",
+   "b1": "Корпус",
+   "b1a": "Soft-touch, защита от дождя IP54",
+   "b1b": "Защитное стекло над камерой",
+   "b1c": "Магнитная клипса и шнурок",
+   "b2": "Плата",
+   "b2a": "Камера 5 Мп с автофокусом",
+   "b2b": "Два микрофона с шумоподавлением",
+   "b2c": "ESP32-S3: Wi-Fi и Bluetooth",
+   "b2d": "Светодиод: камера работает",
+   "b3": "Питание и вибрация",
+   "b3a": "Аккумулятор на день работы",
+   "b3b": "Зарядка через USB-C",
+   "b3c": "Вибромотор: налево, направо, стоп",
+   "b4": "Смартфон",
+   "b4a": "Распознаёт текст, деньги и сцены",
+   "b4b": "Сложное — в облачный ИИ",
+   "b4c": "Голос — в наушник с костной проводимостью"
+  },
+  "off": {
+   "sum": "Что работает без интернета (план)",
+   "l": "На телефоне, без сети",
+   "l1": "Короткие тексты и вывески",
+   "l2": "Номинал купюр в тенге",
+   "l3": "Подсказки по сохранённому маршруту",
+   "c": "Нужен интернет",
+   "c1": "Подробное описание сцены",
+   "c2": "Длинные тексты и инструкции к лекарствам",
+   "c3": "Время прибытия автобуса"
+  },
+  "cmp": {
+   "eyebrow": "Сравнение",
+   "h2": "В разы доступнее аналогов",
+   "cap": "Носимые помощники для людей со слабым зрением. Цены из открытых источников, ноябрь 2026.",
+   "th1": "Устройство",
+   "th2": "Форма",
+   "th3": "Нужно носить очки",
+   "th4": "Цена",
+   "us": "наш проект",
+   "fP": "Кулон на груди",
+   "fG": "Умные очки",
+   "fO": "Камера на дужке очков",
+   "yes": "Да",
+   "no": "Нет",
+   "pOr": "от $4213",
+   "note": "Цена Kozjaryk предварительная: устройство на стадии концепта."
+  },
+  "price": {
+   "eyebrow": "Цена",
+   "h2": "Доступно — значит для всех",
+   "bigt": "≈ 57 300 ₸ · предварительная цена",
+   "p1": "Рассрочка — около 4 800 ₸ в месяц на 12 месяцев",
+   "p2": "Облачный ИИ: 3 месяца бесплатно, затем 2 000 ₸ в месяц",
+   "p3": "Наушники с костной проводимостью — по желанию",
+   "p4": "Для организаций — партии от 20 штук",
+   "p5": "Цель — попасть в перечень технических средств реабилитации, чтобы кулон оплачивало государство"
+  },
+  "safe": {
+   "eyebrow": "Безопасность",
+   "h2": "Безопасность прежде всего",
+   "c1": "Не замена трости",
+   "c1t": "Kozjaryk помогает, но не заменяет трость, собаку-проводника или сопровождающего. На дороге полагайтесь на привычные способы.",
+   "c2": "ИИ признаёт сомнения",
+   "c2t": "Если уверенность низкая, система так и скажет, а не будет гадать. Опасности важнее описаний.",
+   "c3": "Сигнал не потеряется",
+   "c3t": "Сила вибрации настраивается, у каждого сигнала свой рисунок, а важное дублируется голосом.",
+   "c4": "Приватность по умолчанию",
+   "c4t": "Камера включается только по нажатию кнопки, и в этот момент горит светодиод. Мы планируем не хранить кадры с лицами и документами.",
+   "lim": "Известные ограничения",
+   "l1": "Казахский голос: качество проверим с носителями языка, пока возможны ошибки.",
+   "l2": "Городская среда: смешанные вывески, потёртые купюры, гололёд. Нужны тесты на реальных улицах.",
+   "l3": "Батарея и вес: цель — целый день без нагрева, проверим на прототипе.",
+   "l4": "Связь: базовые функции планируем на телефоне без интернета."
+  },
+  "road": {
+   "eyebrow": "Дорожная карта",
+   "h2": "Где мы сейчас",
+   "now": "Сейчас",
+   "t1": "Прототип",
+   "d1": "Собираем кулон и снимаем демо-видео",
+   "t2": "Тесты",
+   "d2": "Проверяем с людьми со слабым зрением",
+   "t3": "Пилот",
+   "d3": "С обществом слепых и клиниками",
+   "t4": "Приложение",
+   "d4": "Своё приложение и работа без интернета",
+   "t5": "Масштаб",
+   "d5": "Сертификация и перечень средств реабилитации"
+  },
+  "team": {
+   "eyebrow": "Команда",
+   "h2": "Кто делает Kozjaryk",
+   "hire": "Ищем в команду инженера-электронщика, специалиста по ИИ и консультанта из сообщества незрячих."
+  },
+  "faq": {
+   "eyebrow": "Вопросы",
+   "h2": "Частые вопросы",
+   "q1": "Заменяет ли кулон трость?",
+   "a1": "Нет. Он помогает читать и ориентироваться по маршруту, но не обходит препятствия. Трость, собака-проводник и сопровождающий остаются главными.",
+   "q2": "Камера снимает всё подряд?",
+   "a2": "Нет. Камера включается только по нажатию кнопки, и в этот момент горит светодиод.",
+   "q3": "Нужен ли смартфон?",
+   "a3": "Да. Кулон связывается с телефоном по Bluetooth и Wi-Fi: телефон распознаёт сцену и озвучивает ответ.",
+   "q4": "Работает ли без интернета?",
+   "a4": "Короткие тексты и купюры мы планируем распознавать на телефоне без интернета. Подробное описание сцены требует сети.",
+   "q5": "Когда можно купить?",
+   "a5": "Сейчас мы собираем прототип. Оставьте контакт в листе ожидания — сообщим о пилоте и старте продаж."
+  },
+  "st": {
+   "h2": "Истории тестирования"
+  },
+  "part": {
+   "eyebrow": "Партнёрам",
+   "h2": "Ищем партнёров для пилота",
+   "p": "Общества слепых и слабовидящих, клиники, фонды, университеты: давайте проверим Kozjaryk вместе.",
+   "btn": "Стать партнёром",
+   "form": "Предложить сотрудничество",
+   "org": "Организация",
+   "type": "Тип организации",
+   "t1": "Общество слепых и слабовидящих",
+   "t2": "Клиника",
+   "t3": "Фонд",
+   "t4": "Университет или лаборатория",
+   "t5": "Другое",
+   "offer": "Что вы можете предложить?",
+   "o1": "Площадку для пилота",
+   "o2": "Экспертизу",
+   "o3": "Финансирование",
+   "msg": "Комментарий (необязательно)",
+   "submit": "Отправить предложение",
+   "eo": "Укажите название организации.",
+   "ok": "Спасибо, {n}! Мы изучим предложение и свяжемся с вами."
+  },
+  "join": {
+   "eyebrow": "Ранний доступ",
+   "h2": "Узнайте первыми о пилоте",
+   "p": "Оставьте контакт — напишем, когда начнутся тесты и продажи. Без спама.",
+   "name": "Имя",
+   "email": "Эл. почта",
+   "role": "Кто вы?",
+   "r1": "Человек со слабым зрением",
+   "r2": "Родственник",
+   "r3": "Специалист",
+   "r4": "Организация-партнёр",
+   "consent": "Согласен на обработку моих персональных данных в соответствии с Законом РК «О персональных данных и их защите».",
+   "pol": "Политика конфиденциальности",
+   "submit": "Записаться",
+   "en": "Введите имя (минимум 2 буквы).",
+   "ee": "Введите правильный адрес почты.",
+   "ea": "Нужно ваше согласие.",
+   "ok": "Спасибо, {n}! Вы в листе ожидания. Сейчас форма демонстрационная: данные сохранены только в этом браузере.",
+   "ok2": "Спасибо, {n}! Вы в листе ожидания. Мы свяжемся с вами.",
+   "neterr": "Не удалось отправить. Данные сохранены в этом браузере, попробуйте позже."
+  },
+  "foot": {
+   "about": "Kozjaryk — концепт носимого помощника для людей со слабым зрением. 3D-изображения — визуализация концепта.",
+   "src": "Источники",
+   "sr1": "ПРООН в Казахстане: люди с инвалидностью",
+   "sr2": "Специальные библиотеки для незрячих — oq.gov.kz",
+   "sr3": "ВОЗ: слепота и нарушения зрения",
+   "sr4": "OrCam MyEye — цена",
+   "sr5": "Envision Glasses — цена",
+   "sr6": "Ally Solos и Ray-Ban Meta — цены (CO/AI)",
+   "top": "Наверх"
+  },
+  "pol": {
+   "title": "Политика конфиденциальности",
+   "op": "Оператор данных: {op}.",
+   "p1": "Мы собираем имя, почту и роль, чтобы сообщить о пилоте и новостях проекта, и не передаём их третьим лицам без вашего согласия. Сейчас форма демонстрационная: данные остаются только в вашем браузере. После запуска сервера данные будут обрабатываться в соответствии с Законом РК «О персональных данных и их защите». Вы можете запросить доступ, исправление или удаление данных и отозвать согласие: [email для обращений].",
+   "p1s": "Мы собираем имя, почту и роль (для организаций: название и тип), чтобы сообщить о пилоте и новостях проекта, и не передаём их третьим лицам без вашего согласия. Данные передаются на сервер оператора и обрабатываются в соответствии с Законом РК «О персональных данных и их защите». Вы можете запросить доступ, исправление или удаление данных и отозвать согласие: [email для обращений].",
+   "p2": "В будущем продукте камера и микрофон включаются только по нажатию кнопки. Мы планируем шифрование при передаче данных в облако."
+  },
+  "help": {
+   "title": "Как пользоваться сайтом",
+   "k": "Клавиатура: Tab и Shift+Tab переходят между элементами, Enter или пробел нажимают кнопки, Esc закрывает окна.",
+   "a": "Кнопка «Доступность» вверху: размер текста до 200%, контраст, тёмное оформление, интервал между буквами и отключение анимаций.",
+   "v": "VoiceOver (iPhone): проводите пальцем вправо и влево, двойное касание нажимает кнопку.",
+   "t": "TalkBack (Android): так же, проводите вправо и влево, двойное касание нажимает.",
+   "n": "NVDA и JAWS (Windows): клавиша H переходит по заголовкам, Tab — по кнопкам и полям.",
+   "g": "Или нажмите «Послушать о сайте»: голос расскажет, как здесь всё устроено."
+  },
+  "guide": {
+   "text": "Добро пожаловать в Kozjaryk. Это кулон с камерой, который помогает людям со слабым зрением читать вывески, узнавать купюры и находить дорогу. Сайт работает с экранными дикторами VoiceOver, TalkBack и NVDA. Вверху страницы есть кнопка «Доступность»: там размер текста, контраст и оформление. Чтобы попробовать демо, перейдите к разделу «Попробуйте прямо сейчас»."
+  }
+ },
+ "kk": {
+  "title": "Kozjaryk — әлемді дауыстап оқитын кулон",
+  "desc": "Нашар көретін адамдарға арналған киілетін ЖИ-көмекші: маңдайшаларды оқиды, купюраларды таниды және жол көрсетеді — қазақша, орысша, ағылшынша. $129.",
+  "nav": {
+   "home": "Kozjaryk — басты бет",
+   "label": "Сайт бөлімдері",
+   "demo": "Демо",
+   "device": "Құрылғы",
+   "price": "Баға",
+   "partners": "Серіктестерге"
+  },
+  "a11y": {
+   "skip": "Мазмұнға өту",
+   "lang": "Сайт тілі",
+   "open": "Қолжетімділік",
+   "title": "Қолжетімділік баптаулары",
+   "size": "Мәтін өлшемі",
+   "theme": "Безендіру",
+   "tAuto": "Авто",
+   "tLight": "Ашық",
+   "tDark": "Қараңғы",
+   "tHC": "Контраст",
+   "spacing": "Әріп аралығы",
+   "spN": "Қалыпты",
+   "spW": "Үлкейтілген",
+   "motion": "Анимация",
+   "mOn": "Қосулы",
+   "mOff": "Өшірулі",
+   "guide": "Сайт туралы тыңдау",
+   "help": "Қалай қолдану керек",
+   "reset": "Қалпына келтіру",
+   "close": "Жабу",
+   "applied": "Баптаулар қолданылды."
+  },
+  "hero": {
+   "eyebrow": "Киілетін ЖИ-көмекші · тұжырымдама",
+   "h1a": "Басыңыз —",
+   "h1b": "әлем сөйлейді.",
+   "sub": "Kozjaryk — нашар көретін адамдарға арналған камерасы бар кулон. Ол маңдайшаларды оқиды, купюраларды таниды және жол көрсетеді — қазақша, орысша және ағылшынша.",
+   "cta1": "Демоны көру",
+   "cta2": "Күту тізіміне жазылу",
+   "f1t": "алдын ала баға",
+   "f2": "3 тіл",
+   "f3": "1 түйме",
+   "f3t": "экрансыз",
+   "alt": "Бауы бар Kozjaryk кулоны: ақшыл сұр корпус, жоғарыда камера, төменде үлкен түйме",
+   "note": "Тұжырымдаманың 3D-бейнесі"
+  },
+  "prob": {
+   "eyebrow": "Мәселе",
+   "h2": "Ауру алып кеткен көруді көзілдірік қайтармайды",
+   "p": "Глаукома, диабеттік ретинопатия және жасқа байланысты макулодистрофия кезінде тор қабық немесе көру жүйкесі зақымданады. Линза бұл жерде көмектеспейді, ал қарапайым істерге бөтеннің көмегі керек.",
+   "s1": "Дереккөз: БҰҰДБ",
+   "s2": "Дереккөз: oq.gov.kz",
+   "s3": "Дереккөз: ДДСҰ",
+   "n1t": "Қазақстанда көру бойынша мүгедектігі бар адам",
+   "n2t": "зағиптар мен нашар көретіндерге арналған арнайы кітапханалардың оқырманы",
+   "n3t": "күнделікті іс көмексіз қиын: маңдайша, ақша, дәрі, автобус"
+  },
+  "demo": {
+   "eyebrow": "Демо",
+   "h2": "Қазір сынап көріңіз",
+   "lead": "Kozjaryk сұрақтарға қалай жауап беретінінің көрінісі. Браузерде, дыбыспен жұмыс істейді.",
+   "svg": "Бұлдыр көше көрінісі: дәріхана, автобус және купюра",
+   "desc": "Көше сұлбасы: сол жақта жасыл маңдайшасы мен қоңыр есігі бар дәріхана, оң жақта 92 нөмірлі сары автобус, төменде бес мың теңгелік купюра. Алдымен сурет бұлдыр, сұрақтан кейін қажет зат анық болып, сары жақтаумен белгіленеді.",
+   "hint": "Нашар көретін адам көшені осылай көреді. Сұрақ қойыңыз:",
+   "qlabel": "Сұрақтар",
+   "q1": "Алдымда не бар?",
+   "q2": "Маңдайшаны оқы",
+   "q3": "Қай автобус?",
+   "q4": "Қанша ақша?",
+   "q5": "Аяғымның астында не бар?",
+   "a1": "Алдыңызда дәріхана. Есік сол жақта, үш қадам. Оң жақта аялдама, автобус келе жатыр.",
+   "a2": "Маңдайшада: «Дәріхана — Аптека».",
+   "a3": "92 нөмірлі автобус келе жатыр. Ол оң жақта тоқтайды.",
+   "a4": "Қолыңызда купюра: бес мың теңге.",
+   "a5": "Сенімді емеспін: сурет тым бұлдыр. Тоқтап, жолды таяқпен тексеріңіз.",
+   "hl1": "Сұлбада сол жақтағы дәріхана есігі мен оң жақтағы автобус белгіленді.",
+   "hl2": "Сұлбада дәріхананың маңдайшасы белгіленді.",
+   "hl3": "Сұлбада оң жақтағы 92 нөмірлі автобус белгіленді.",
+   "hl4": "Сұлбада төмендегі купюра белгіленді.",
+   "hl5": "Сұлбада ештеңе белгіленбеді: жауап сақ.",
+   "idle": "Сұрақты таңдаңыз.",
+   "vib": "Кулон дірілі",
+   "vl": "Солға",
+   "vr": "Оңға",
+   "vs": "Тоқта",
+   "pl": "1 қысқа импульс",
+   "pr": "2 қысқа",
+   "ps": "ұзын",
+   "vw": "Кулон сұрақты күтуде.",
+   "str": "Діріл күші",
+   "s1": "Әлсіз",
+   "s2": "Орташа",
+   "s3": "Күшті",
+   "speak": "Жауапты дыбыстау",
+   "ask": "Алдымен сұрақты таңдаңыз.",
+   "nosp": "Бұл браузерде дыбыстау жоқ.",
+   "nov": "Бұл құрылғыда таңдалған тілге дауыс жоқ. Жауапты экраннан оқи аласыз.",
+   "nov2": "Құрылғыда бұл тілге дауыс жоқ. Орысша оқимын.",
+   "err": "Жауапты дыбыстау мүмкін болмады. Экраннан оқыңыз.",
+   "ex": "Жауап үлгісі мына тілде:",
+   "cap": "Суреттеме: Kozjaryk жауабы осылай естілуі мүмкін. Телефондарда діріл нақты, компьютерде оны сол немесе оң жақтағы ақырын дыбыс алмастырады."
+  },
+  "ctl": {
+   "eyebrow": "Басқару",
+   "h2": "Бір түйме — үш әрекет",
+   "p": "Түймені сипап табу оңай: ол үлкен, ортасында томпақ нүктесі бар. Экран қажет емес.",
+   "c1": "1 рет басу",
+   "c1t": "Мәтінді оқу және алда не барын айту",
+   "c2": "2 рет басу",
+   "c2t": "Купюралар мен соманы білу",
+   "c3": "Басып ұстау",
+   "c3t": "Дауыспен сұрақ қою",
+   "tryh": "Өзіңіз сынап көріңіз",
+   "tryp": "Кулондағы түймені бір рет, екі рет басыңыз немесе басып ұстаңыз. Пернетақтадан — Enter немесе бос орын.",
+   "sim": "Кулон түймесі",
+   "r1": "Бір рет басу: алдыңызда не барын оқимын.",
+   "r2": "Екі рет басу: ақшаны санаймын.",
+   "r3": "Басып ұстау: сұрағыңызды тыңдаймын…",
+   "r3e": "Сұрақ жіберілді.",
+   "idle": "Кулон дайын."
+  },
+  "how": {
+   "eyebrow": "Қалай жұмыс істейді",
+   "h2": "Сұрақтан жауапқа дейін — бірнеше секунд",
+   "s1": "Түймені бастыңыз — кулон түсіреді",
+   "s2": "Телефон мен ЖИ көріністі түсінеді",
+   "s3": "Жауап құлаққапта естіледі",
+   "s4": "Діріл бұрылысты көрсетеді",
+   "note": "Тұжырымдамалық анимация, нақты құрылғының жазбасы емес.",
+   "pause": "Үзіліс",
+   "play": "Іске қосу"
+  },
+  "vid": {
+   "h2": "Бейне",
+   "title": "Kozjaryk демо-бейнесі"
+  },
+  "inside": {
+   "eyebrow": "Құрылғы",
+   "h2": "Кулонның ішінде не бар",
+   "p": "Кулон түсіреді, тыңдайды және дірілдейді, ал есептеуді смартфон жасайды. Сондықтан кулон жеңіл әрі арзан.",
+   "alt": "Kozjaryk кулоны қабаттар бойынша, солдан оңға, қара фонда",
+   "l1": "Корпус",
+   "l2": "Мөлдір корпус",
+   "l3": "Тақша",
+   "l4": "Батарея және дірілмотор",
+   "l5": "Бөлшектер",
+   "note": "Тұжырымдаманың 3D-бейнесі, тақшаның нақты сызбасы емес.",
+   "b1": "Корпус",
+   "b1a": "Soft-touch, жаңбырдан қорғау IP54",
+   "b1b": "Камера үстінде қорғаныш әйнек",
+   "b1c": "Магнитті қыстырғыш және бау",
+   "b2": "Тақша",
+   "b2a": "Автофокусы бар 5 Мп камера",
+   "b2b": "Шуды басатын екі микрофон",
+   "b2c": "ESP32-S3: Wi-Fi және Bluetooth",
+   "b2d": "Жарық диоды: камера жұмыс істеп тұр",
+   "b3": "Қуат және діріл",
+   "b3a": "Бір күнге жететін аккумулятор",
+   "b3b": "USB-C арқылы зарядтау",
+   "b3c": "Дірілмотор: солға, оңға, тоқта",
+   "b4": "Смартфон",
+   "b4a": "Мәтінді, ақшаны және көріністі таниды",
+   "b4b": "Күрделісі — бұлттағы ЖИ-ге",
+   "b4c": "Дауыс — сүйек өткізгіш құлаққапқа"
+  },
+  "off": {
+   "sum": "Интернетсіз не істейді (жоспар)",
+   "l": "Телефонда, желісіз",
+   "l1": "Қысқа мәтіндер мен маңдайшалар",
+   "l2": "Теңге купюраларының номиналы",
+   "l3": "Сақталған маршрут бойынша кеңестер",
+   "c": "Интернет қажет",
+   "c1": "Көріністің толық сипаттамасы",
+   "c2": "Ұзын мәтіндер мен дәрі нұсқаулықтары",
+   "c3": "Автобустың келу уақыты"
+  },
+  "cmp": {
+   "eyebrow": "Салыстыру",
+   "h2": "Ұқсас құрылғылардан әлдеқайда қолжетімді",
+   "cap": "Нашар көретін адамдарға арналған киілетін көмекшілер. Бағалар ашық дереккөздерден, 2026 жылғы қараша.",
+   "th1": "Құрылғы",
+   "th2": "Пішіні",
+   "th3": "Көзілдірік кию керек",
+   "th4": "Баға",
+   "us": "біздің жоба",
+   "fP": "Кеудедегі кулон",
+   "fG": "Ақылды көзілдірік",
+   "fO": "Көзілдірік сабындағы камера",
+   "yes": "Иә",
+   "no": "Жоқ",
+   "pOr": "$4213-тен бастап",
+   "note": "Kozjaryk бағасы алдын ала: құрылғы тұжырымдама сатысында."
+  },
+  "price": {
+   "eyebrow": "Баға",
+   "h2": "Қолжетімді — яғни бәріне",
+   "bigt": "≈ 57 300 ₸ · алдын ала баға",
+   "p1": "Бөліп төлеу — 12 айға айына шамамен 4 800 ₸",
+   "p2": "Бұлттағы ЖИ: 3 ай тегін, кейін айына 2 000 ₸",
+   "p3": "Сүйек өткізгіш құлаққап — қалау бойынша",
+   "p4": "Ұйымдар үшін — 20 даналық топтамадан бастап",
+   "p5": "Мақсат — кулонды мемлекет төлеуі үшін оны оңалтудың техникалық құралдары тізіміне енгізу"
+  },
+  "safe": {
+   "eyebrow": "Қауіпсіздік",
+   "h2": "Қауіпсіздік бәрінен бұрын",
+   "c1": "Таяқтың орнын баспайды",
+   "c1t": "Kozjaryk көмектеседі, бірақ таяқты, жол көрсетуші итті немесе серікті алмастырмайды. Жолда әдеттегі әдістерге сүйеніңіз.",
+   "c2": "ЖИ күмәнді мойындайды",
+   "c2t": "Сенімділік төмен болса, жүйе болжамай, солай деп айтады. Қауіп сипаттамадан маңыздырақ.",
+   "c3": "Сигнал жоғалмайды",
+   "c3t": "Діріл күші бапталады, әр сигналдың өз ырғағы бар, маңыздысы дауыспен қайталанады.",
+   "c4": "Әдепкі құпиялылық",
+   "c4t": "Камера тек түйме басылғанда қосылады, сол сәтте жарық диоды жанады. Адамдардың беттері мен құжаттары бар кадрларды сақтамауды жоспарлаймыз.",
+   "lim": "Белгілі шектеулер",
+   "l1": "Қазақ дауысы: сапасын тіл иелерімен тексереміз, әзірге қателер болуы мүмкін.",
+   "l2": "Қала ортасы: аралас маңдайшалар, тозған купюралар, көктайғақ. Нақты көшелерде сынақ қажет.",
+   "l3": "Батарея және салмақ: мақсат — қызбай күні бойы жұмыс, прототипте тексереміз.",
+   "l4": "Байланыс: негізгі функцияларды телефонда интернетсіз жасауды жоспарлаймыз."
+  },
+  "road": {
+   "eyebrow": "Жол картасы",
+   "h2": "Қазір қай кезеңдеміз",
+   "now": "Қазір",
+   "t1": "Прототип",
+   "d1": "Кулонды құрастырып, демо-бейне түсіреміз",
+   "t2": "Сынақтар",
+   "d2": "Нашар көретін адамдармен тексереміз",
+   "t3": "Пилот",
+   "d3": "Зағиптар қоғамымен және клиникалармен",
+   "t4": "Қосымша",
+   "d4": "Өз қосымшамыз және интернетсіз жұмыс",
+   "t5": "Ауқым",
+   "d5": "Сертификаттау және оңалту құралдарының тізімі"
+  },
+  "team": {
+   "eyebrow": "Команда",
+   "h2": "Kozjaryk-ті кім жасайды",
+   "hire": "Командаға электроника инженерін, ЖИ маманын және зағиптар қауымдастығынан кеңесшіні іздейміз."
+  },
+  "faq": {
+   "eyebrow": "Сұрақтар",
+   "h2": "Жиі қойылатын сұрақтар",
+   "q1": "Кулон таяқтың орнын баса ма?",
+   "a1": "Жоқ. Ол оқуға және маршрут бойынша бағдарлауға көмектеседі, бірақ кедергілерді айналып өтпейді. Таяқ, жол көрсетуші ит пен серік бәрібір басты көмекші.",
+   "q2": "Камера бәрін түсіре бере ме?",
+   "a2": "Жоқ. Камера тек түйме басылғанда қосылады, сол сәтте жарық диоды жанады.",
+   "q3": "Смартфон керек пе?",
+   "a3": "Иә. Кулон телефонмен Bluetooth және Wi-Fi арқылы байланысады: телефон көріністі танып, жауапты дыбыстайды.",
+   "q4": "Интернетсіз жұмыс істей ме?",
+   "a4": "Қысқа мәтіндер мен купюраларды телефонда интернетсіз тануды жоспарлаймыз. Көріністі толық сипаттау үшін желі қажет.",
+   "q5": "Қашан сатып алуға болады?",
+   "a5": "Қазір прототипті құрастырып жатырмыз. Күту тізіміне байланысыңызды қалдырыңыз — пилот пен сатылым басталғанын хабарлаймыз."
+  },
+  "st": {
+   "h2": "Тестілеу тарихтары"
+  },
+  "part": {
+   "eyebrow": "Серіктестерге",
+   "h2": "Пилотқа серіктестер іздейміз",
+   "p": "Зағиптар мен нашар көретіндер қоғамдары, клиникалар, қорлар, университеттер: Kozjaryk-ті бірге тексерейік.",
+   "btn": "Серіктес болу",
+   "form": "Ынтымақтастық ұсыну",
+   "org": "Ұйым",
+   "type": "Ұйым түрі",
+   "t1": "Зағиптар мен нашар көретіндер қоғамы",
+   "t2": "Клиника",
+   "t3": "Қор",
+   "t4": "Университет немесе зертхана",
+   "t5": "Басқа",
+   "offer": "Не ұсына аласыз?",
+   "o1": "Пилот алаңын",
+   "o2": "Сараптаманы",
+   "o3": "Қаржыландыруды",
+   "msg": "Пікір (міндетті емес)",
+   "submit": "Ұсынысты жіберу",
+   "eo": "Ұйым атауын көрсетіңіз.",
+   "ok": "Рахмет, {n}! Ұсынысты қарап, сізбен байланысамыз."
+  },
+  "join": {
+   "eyebrow": "Ерте қолжетімділік",
+   "h2": "Пилот туралы бірінші біліңіз",
+   "p": "Байланысыңызды қалдырыңыз — сынақтар мен сатылым басталғанда жазамыз. Спамсыз.",
+   "name": "Аты",
+   "email": "Эл. пошта",
+   "role": "Сіз кімсіз?",
+   "r1": "Нашар көретін адам",
+   "r2": "Туыс",
+   "r3": "Маман",
+   "r4": "Серіктес ұйым",
+   "consent": "«Дербес деректер және оларды қорғау туралы» ҚР Заңына сәйкес жеке деректерімді өңдеуге келісемін.",
+   "pol": "Құпиялылық саясаты",
+   "submit": "Жазылу",
+   "en": "Атыңызды енгізіңіз (кемінде 2 әріп).",
+   "ee": "Дұрыс пошта мекенжайын енгізіңіз.",
+   "ea": "Келісіміңіз қажет.",
+   "ok": "Рахмет, {n}! Сіз күту тізіміндесіз. Қазір форма демонстрациялық: деректер тек осы браузерде сақталды.",
+   "ok2": "Рахмет, {n}! Сіз күту тізіміндесіз. Біз сізбен байланысамыз.",
+   "neterr": "Жіберу мүмкін болмады. Деректер осы браузерде сақталды, кейінірек қайталаңыз."
+  },
+  "foot": {
+   "about": "Kozjaryk — нашар көретін адамдарға арналған киілетін көмекшінің тұжырымдамасы. 3D-суреттер — тұжырымдаманың бейнесі.",
+   "src": "Дереккөздер",
+   "sr1": "БҰҰДБ Қазақстанда: мүгедектігі бар адамдар",
+   "sr2": "Зағиптарға арналған арнайы кітапханалар — oq.gov.kz",
+   "sr3": "ДДСҰ: соқырлық және көру бұзылыстары",
+   "sr4": "OrCam MyEye — бағасы",
+   "sr5": "Envision Glasses — бағасы",
+   "sr6": "Ally Solos және Ray-Ban Meta — бағалары (CO/AI)",
+   "top": "Жоғарыға"
+  },
+  "pol": {
+   "title": "Құпиялылық саясаты",
+   "op": "Деректер операторы: {op}.",
+   "p1": "Біз пилот пен жоба жаңалықтары туралы хабарлау үшін аты, пошта және рөлді жинаймыз және сіздің келісіміңізсіз үшінші тұлғаларға бермейміз. Қазір форма демонстрациялық: деректер тек браузеріңізде қалады. Сервер іске қосылғаннан кейін деректер «Дербес деректер және оларды қорғау туралы» ҚР Заңына сәйкес өңделеді. Деректерге қол жеткізуді, түзетуді, жоюды сұрауға немесе келісімді қайтарып алуға болады: [байланыс email].",
+   "p1s": "Біз пилот пен жоба жаңалықтары туралы хабарлау үшін аты, пошта және рөлді (ұйымдар үшін: атауы мен түрі) жинаймыз және сіздің келісіміңізсіз үшінші тұлғаларға бермейміз. Деректер оператор серверіне жіберіледі және «Дербес деректер және оларды қорғау туралы» ҚР Заңына сәйкес өңделеді. Деректерге қол жеткізуді, түзетуді, жоюды сұрауға немесе келісімді қайтарып алуға болады: [байланыс email].",
+   "p2": "Болашақ өнімде камера мен микрофон тек түйме басылғанда қосылады. Бұлтқа жіберілетін деректерді шифрлауды жоспарлаймыз."
+  },
+  "help": {
+   "title": "Сайтты қалай қолдану керек",
+   "k": "Пернетақта: Tab және Shift+Tab элементтер арасында ауысады, Enter немесе бос орын түймені басады, Esc терезені жабады.",
+   "a": "Жоғарыдағы «Қолжетімділік» түймесі: мәтін өлшемі 200%-ға дейін, контраст, қараңғы безендіру, әріп аралығы және анимацияны өшіру.",
+   "v": "VoiceOver (iPhone): саусағыңызды оңға және солға жүргізіңіз, қос түрту түймені басады.",
+   "t": "TalkBack (Android): дәл солай, оңға және солға жүргізіңіз, қос түрту басады.",
+   "n": "NVDA және JAWS (Windows): H пернесі тақырыптар арасында, Tab түймелер мен өрістер арасында жүреді.",
+   "g": "Немесе «Сайт туралы тыңдау» түймесін басыңыз: дауыс мұнда бәрі қалай жұмыс істейтінін айтады."
+  },
+  "guide": {
+   "text": "Kozjaryk-ке қош келдіңіз. Бұл нашар көретін адамдарға маңдайшаларды оқуға, купюраларды тануға және жол табуға көмектесетін камерасы бар кулон. Сайт VoiceOver, TalkBack және NVDA экрандық оқу бағдарламаларымен жұмыс істейді. Беттің жоғарғы жағында «Қолжетімділік» түймесі бар: онда мәтін өлшемі, контраст және безендіру. Демоны көру үшін «Қазір сынап көріңіз» бөліміне өтіңіз."
+  }
+ },
+ "en": {
+  "title": "Kozjaryk — the pendant that reads the world aloud",
+  "desc": "A wearable AI assistant for people with low vision: reads signs, recognises banknotes and guides the way in Kazakh, Russian and English. $129.",
+  "nav": {
+   "home": "Kozjaryk — home",
+   "label": "Site sections",
+   "demo": "Demo",
+   "device": "Device",
+   "price": "Price",
+   "partners": "Partners"
+  },
+  "a11y": {
+   "skip": "Skip to content",
+   "lang": "Site language",
+   "open": "Accessibility",
+   "title": "Accessibility settings",
+   "size": "Text size",
+   "theme": "Appearance",
+   "tAuto": "Auto",
+   "tLight": "Light",
+   "tDark": "Dark",
+   "tHC": "High contrast",
+   "spacing": "Letter spacing",
+   "spN": "Normal",
+   "spW": "Wide",
+   "motion": "Animations",
+   "mOn": "On",
+   "mOff": "Off",
+   "guide": "Listen to the site guide",
+   "help": "How to use",
+   "reset": "Reset",
+   "close": "Close",
+   "applied": "Settings applied."
+  },
+  "hero": {
+   "eyebrow": "Wearable AI assistant · concept",
+   "h1a": "Press —",
+   "h1b": "and the world speaks.",
+   "sub": "Kozjaryk is a camera pendant for people with low vision. It reads signs, recognises banknotes and guides the way — in Kazakh, Russian and English.",
+   "cta1": "Try the demo",
+   "cta2": "Join the waitlist",
+   "f1t": "early price",
+   "f2": "3 languages",
+   "f3": "1 button",
+   "f3t": "no screen",
+   "alt": "The Kozjaryk pendant on a cord: light grey case, camera at the top, large button below",
+   "note": "3D concept render"
+  },
+  "prob": {
+   "eyebrow": "The problem",
+   "h2": "Glasses can't bring back sight lost to disease",
+   "p": "Glaucoma, diabetic retinopathy and age-related macular degeneration damage the retina or the optic nerve. Lenses can't fix that, and simple tasks need someone else's help.",
+   "s1": "Source: UNDP",
+   "s2": "Source: oq.gov.kz",
+   "s3": "Source: WHO",
+   "n1t": "people in Kazakhstan live with a visual disability",
+   "n2t": "readers use special libraries for blind and low-vision people",
+   "n3t": "everyday tasks are hard without help: signs, money, medicine, buses"
+  },
+  "demo": {
+   "eyebrow": "Demo",
+   "h2": "Try it right now",
+   "lead": "An illustration of how Kozjaryk answers questions. Works right in your browser, with sound.",
+   "svg": "Blurred street scene: a pharmacy, a bus and a banknote",
+   "desc": "Street diagram: on the left a pharmacy with a green sign and a brown door, on the right a yellow bus numbered 92, and below a five-thousand-tenge banknote. The image starts blurred; after a question the relevant object becomes sharp and is outlined in yellow.",
+   "hint": "This is how a person with low vision sees the street. Ask a question:",
+   "qlabel": "Questions",
+   "q1": "What is ahead?",
+   "q2": "Read the sign",
+   "q3": "Which bus?",
+   "q4": "How much money?",
+   "q5": "What is under my feet?",
+   "a1": "A pharmacy is ahead. The door is on your left, three steps away. A bus stop is on your right and a bus is arriving.",
+   "a2": "The sign reads “Pharmacy” in Kazakh and Russian.",
+   "a3": "Bus number 92 is arriving. It will stop on your right.",
+   "a4": "You are holding a banknote: five thousand tenge.",
+   "a5": "I am not sure: the image is too blurry. Stop and check the path with your cane.",
+   "hl1": "The diagram highlights the pharmacy door on the left and the bus on the right.",
+   "hl2": "The diagram highlights the pharmacy sign.",
+   "hl3": "The diagram highlights bus number 92 on the right.",
+   "hl4": "The diagram highlights the banknote at the bottom.",
+   "hl5": "Nothing is highlighted on the diagram: the answer is cautious.",
+   "idle": "Pick a question.",
+   "vib": "Pendant vibration",
+   "vl": "Left",
+   "vr": "Right",
+   "vs": "Stop",
+   "pl": "1 short pulse",
+   "pr": "2 short",
+   "ps": "long",
+   "vw": "The pendant is waiting for a question.",
+   "str": "Vibration strength",
+   "s1": "Light",
+   "s2": "Medium",
+   "s3": "Strong",
+   "speak": "Read answer aloud",
+   "ask": "Pick a question first.",
+   "nosp": "Speech is not available in this browser.",
+   "nov": "This device has no voice for the selected language. You can read the answer on screen.",
+   "nov2": "No voice for this language on this device. Reading in Russian.",
+   "err": "Could not read the answer aloud. Please read it on screen.",
+   "ex": "Sample answer in:",
+   "cap": "Illustration: how a Kozjaryk answer could sound. Phones vibrate for real; on a computer a quiet sound on the left or right replaces the vibration."
+  },
+  "ctl": {
+   "eyebrow": "Controls",
+   "h2": "One button, three actions",
+   "p": "The button is easy to find by touch: it is large, with a raised dot in the centre. No screen needed.",
+   "c1": "1 press",
+   "c1t": "Read text and describe what's ahead",
+   "c2": "2 presses",
+   "c2t": "Identify banknotes and the total",
+   "c3": "Hold",
+   "c3t": "Ask a question by voice",
+   "tryh": "Try it yourself",
+   "tryp": "Press the button on the pendant once, twice or hold it. On a keyboard, use Enter or Space.",
+   "sim": "Pendant button",
+   "r1": "One press: reading what's ahead.",
+   "r2": "Two presses: counting money.",
+   "r3": "Hold: listening to your question…",
+   "r3e": "Question sent.",
+   "idle": "The pendant is ready."
+  },
+  "how": {
+   "eyebrow": "How it works",
+   "h2": "From question to answer in seconds",
+   "s1": "You press, the pendant takes a photo",
+   "s2": "Your phone and AI understand the scene",
+   "s3": "The answer plays in your earphone",
+   "s4": "Vibration shows the turn",
+   "note": "A concept animation, not a recording of a real device.",
+   "pause": "Pause",
+   "play": "Play"
+  },
+  "vid": {
+   "h2": "Video",
+   "title": "Kozjaryk demo video"
+  },
+  "inside": {
+   "eyebrow": "The device",
+   "h2": "What's inside the pendant",
+   "p": "The pendant sees, listens and vibrates; your smartphone does the computing. That keeps the pendant light and affordable.",
+   "alt": "The Kozjaryk pendant layer by layer, left to right, on a black background",
+   "l1": "Case",
+   "l2": "See-through case",
+   "l3": "Circuit board",
+   "l4": "Battery and vibration motor",
+   "l5": "Parts",
+   "note": "3D concept render, not an exact board layout.",
+   "b1": "Case",
+   "b1a": "Soft-touch, IP54 rain protection",
+   "b1b": "Protective glass over the camera",
+   "b1c": "Magnetic clip and cord",
+   "b2": "Board",
+   "b2a": "5 MP autofocus camera",
+   "b2b": "Two noise-cancelling microphones",
+   "b2c": "ESP32-S3: Wi-Fi and Bluetooth",
+   "b2d": "LED: the camera is on",
+   "b3": "Power and vibration",
+   "b3a": "All-day battery",
+   "b3b": "USB-C charging",
+   "b3c": "Vibration motor: left, right, stop",
+   "b4": "Smartphone",
+   "b4a": "Recognises text, money and scenes",
+   "b4b": "Hard cases go to cloud AI",
+   "b4c": "Voice in bone-conduction earphones"
+  },
+  "off": {
+   "sum": "What works offline (plan)",
+   "l": "On the phone, offline",
+   "l1": "Short texts and signs",
+   "l2": "Tenge banknote values",
+   "l3": "Hints along a saved route",
+   "c": "Needs internet",
+   "c1": "Detailed scene description",
+   "c2": "Long texts and medicine leaflets",
+   "c3": "Bus arrival times"
+  },
+  "cmp": {
+   "eyebrow": "Comparison",
+   "h2": "A fraction of the price of alternatives",
+   "cap": "Wearable assistants for people with low vision. Prices from public sources, November 2026.",
+   "th1": "Device",
+   "th2": "Form",
+   "th3": "Must wear glasses",
+   "th4": "Price",
+   "us": "our project",
+   "fP": "Chest pendant",
+   "fG": "Smart glasses",
+   "fO": "Camera on a glasses frame",
+   "yes": "Yes",
+   "no": "No",
+   "pOr": "from $4213",
+   "note": "The Kozjaryk price is preliminary: the device is at concept stage."
+  },
+  "price": {
+   "eyebrow": "Price",
+   "h2": "Affordable means for everyone",
+   "bigt": "≈ 57,300 ₸ · early price",
+   "p1": "Instalments: about 4,800 ₸ a month over 12 months",
+   "p2": "Cloud AI: 3 months free, then 2,000 ₸ a month",
+   "p3": "Bone-conduction earphones are optional",
+   "p4": "Organisations: batches from 20 units",
+   "p5": "Goal: get listed as a state-funded technical rehabilitation aid"
+  },
+  "safe": {
+   "eyebrow": "Safety",
+   "h2": "Safety first",
+   "c1": "Not a cane replacement",
+   "c1t": "Kozjaryk helps but does not replace a cane, a guide dog or a companion. On the road, rely on your usual methods.",
+   "c2": "AI admits doubt",
+   "c2t": "When confidence is low, the system says so instead of guessing. Hazards come before descriptions.",
+   "c3": "The signal won't get lost",
+   "c3t": "Adjustable vibration strength, a distinct pattern for each signal, and important ones repeated by voice.",
+   "c4": "Privacy by default",
+   "c4t": "The camera turns on only when you press the button, and the LED lights up. We plan not to store frames with faces or documents.",
+   "lim": "Known limits",
+   "l1": "Kazakh voice: we will test its quality with native speakers; mistakes are possible for now.",
+   "l2": "City environment: mixed-script signs, worn banknotes, ice. Real-street testing is needed.",
+   "l3": "Battery and weight: the goal is all-day use without heating; we will verify it on the prototype.",
+   "l4": "Connectivity: we plan basic features to run on the phone without internet."
+  },
+  "road": {
+   "eyebrow": "Roadmap",
+   "h2": "Where we are now",
+   "now": "Now",
+   "t1": "Prototype",
+   "d1": "Building the pendant and filming a demo",
+   "t2": "Testing",
+   "d2": "Trying it with people with low vision",
+   "t3": "Pilot",
+   "d3": "With associations of the blind and clinics",
+   "t4": "App",
+   "d4": "Our own app and offline mode",
+   "t5": "Scale",
+   "d5": "Certification and the rehabilitation aids list"
+  },
+  "team": {
+   "eyebrow": "Team",
+   "h2": "Who is building Kozjaryk",
+   "hire": "We are looking for an electronics engineer, an AI specialist and an adviser from the blind community."
+  },
+  "faq": {
+   "eyebrow": "FAQ",
+   "h2": "Frequently asked questions",
+   "q1": "Does the pendant replace a cane?",
+   "a1": "No. It helps you read and follow a route, but it does not avoid obstacles. A cane, a guide dog and a companion stay essential.",
+   "q2": "Does the camera record everything?",
+   "a2": "No. The camera turns on only when you press the button, and the LED lights up.",
+   "q3": "Do I need a smartphone?",
+   "a3": "Yes. The pendant connects to your phone over Bluetooth and Wi-Fi; the phone recognises the scene and speaks the answer.",
+   "q4": "Does it work offline?",
+   "a4": "We plan to read short texts and banknotes on the phone offline. Detailed scene descriptions need a connection.",
+   "q5": "When can I buy it?",
+   "a5": "We are building the prototype now. Join the waitlist and we will tell you about the pilot and the launch."
+  },
+  "st": {
+   "h2": "Testing stories"
+  },
+  "part": {
+   "eyebrow": "Partners",
+   "h2": "Looking for pilot partners",
+   "p": "Associations for blind and low-vision people, clinics, foundations, universities: let's test Kozjaryk together.",
+   "btn": "Become a partner",
+   "form": "Offer collaboration",
+   "org": "Organisation",
+   "type": "Type of organisation",
+   "t1": "Association for blind and low-vision people",
+   "t2": "Clinic",
+   "t3": "Foundation",
+   "t4": "University or lab",
+   "t5": "Other",
+   "offer": "What can you offer?",
+   "o1": "A pilot site",
+   "o2": "Expertise",
+   "o3": "Funding",
+   "msg": "Comment (optional)",
+   "submit": "Send proposal",
+   "eo": "Enter the organisation name.",
+   "ok": "Thank you, {n}! We will review your proposal and get in touch."
+  },
+  "join": {
+   "eyebrow": "Early access",
+   "h2": "Be first to hear about the pilot",
+   "p": "Leave your contact and we'll write when testing and sales start. No spam.",
+   "name": "Name",
+   "email": "Email",
+   "role": "Who are you?",
+   "r1": "Person with low vision",
+   "r2": "Relative",
+   "r3": "Specialist",
+   "r4": "Partner organisation",
+   "consent": "I consent to the processing of my personal data in accordance with the Law of the Republic of Kazakhstan “On Personal Data and Their Protection”.",
+   "pol": "Privacy policy",
+   "submit": "Join",
+   "en": "Enter your name (at least 2 letters).",
+   "ee": "Enter a valid email address.",
+   "ea": "Your consent is required.",
+   "ok": "Thank you, {n}! You are on the waitlist. The form is a demo for now: your data is saved only in this browser.",
+   "ok2": "Thank you, {n}! You are on the waitlist. We will contact you.",
+   "neterr": "Could not send. Your data is saved in this browser; please try again later."
+  },
+  "foot": {
+   "about": "Kozjaryk is a concept wearable assistant for people with low vision. 3D images are concept renders.",
+   "src": "Sources",
+   "sr1": "UNDP Kazakhstan: persons with disabilities",
+   "sr2": "Special libraries for blind people — oq.gov.kz",
+   "sr3": "WHO: blindness and vision impairment",
+   "sr4": "OrCam MyEye — price",
+   "sr5": "Envision Glasses — price",
+   "sr6": "Ally Solos and Ray-Ban Meta prices (CO/AI)",
+   "top": "Back to top"
+  },
+  "pol": {
+   "title": "Privacy policy",
+   "op": "Data controller: {op}.",
+   "p1": "We collect your name, email and role to tell you about the pilot and project news, and do not share them with third parties without your consent. The form is currently a demo: data stays only in your browser. Once a server is launched, data will be processed in accordance with the Law of the Republic of Kazakhstan “On Personal Data and Their Protection”. You can request access, correction or deletion, or withdraw consent: [contact email].",
+   "p1s": "We collect your name, email and role (for organisations: name and type) to tell you about the pilot and project news, and do not share them with third parties without your consent. Data is sent to the operator's server and processed in accordance with the Law of the Republic of Kazakhstan “On Personal Data and Their Protection”. You can request access, correction or deletion, or withdraw consent: [contact email].",
+   "p2": "In the future product the camera and microphone turn on only when you press the button. We plan to encrypt data sent to the cloud."
+  },
+  "help": {
+   "title": "How to use this site",
+   "k": "Keyboard: Tab and Shift+Tab move between elements, Enter or Space press buttons, Esc closes windows.",
+   "a": "The Accessibility button at the top: text up to 200%, contrast, dark mode, letter spacing and turning animations off.",
+   "v": "VoiceOver (iPhone): swipe right and left, double-tap to press a button.",
+   "t": "TalkBack (Android): the same, swipe right and left, double-tap to press.",
+   "n": "NVDA and JAWS (Windows): the H key jumps between headings, Tab moves between buttons and fields.",
+   "g": "Or press “Listen to the site guide”: a voice explains how everything works here."
+  },
+  "guide": {
+   "text": "Welcome to Kozjaryk, a camera pendant that helps people with low vision read signs, recognise banknotes and find their way. This site works with VoiceOver, TalkBack and NVDA. At the top of the page, the Accessibility button opens text size, contrast and appearance settings. To try the demo, go to the section Try it right now."
+  }
+ }
+}</script>
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== CONFIG: fill these in before launch ===================== */
+var CONFIG={
+  endpoint:"",      /* URL of a Google Apps Script web app / Formspree. Empty = demo mode: data stays in this browser */
+  videoId:"",       /* YouTube id of the real demo video. Empty = the video block stays hidden */
+  contactEmail:"",  /* contact for personal-data requests; replaces the placeholder in the privacy policy */
+  operator:"Инициативная группа проекта Kozjaryk, Казахстан", /* replace with a registered operator before collecting real data */
+  stories:[]        /* real testing quotes only: [{q:{ru:"…",kk:"…",en:"…"},who:{ru:"…",kk:"…",en:"…"}}] */
+};
+/* ================================================================================ */
+
+function $(id){return document.getElementById(id)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+var I=JSON.parse($("i18n").textContent);
+var L="ru";
+var VOICE={ru:"ru-RU",kk:"kk-KZ",en:"en-US"};
+function g(path){var o=I[L];path.split(".").forEach(function(k){o=o==null?o:o[k]});return o==null?"":o}
+function sv(k,v){try{localStorage.setItem("kj_"+k,v)}catch(e){}}
+function ld(k){try{return localStorage.getItem("kj_"+k)}catch(e){return null}}
+var mqReduce=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+
+/* ===================== Accessibility settings ===================== */
+var S={z:1,theme:"auto",sp:0,mo:1};
+try{var saved=JSON.parse(ld("set")||"{}");for(var k in saved)if(k in S)S[k]=saved[k]}catch(e){}
+function calm(){return mqReduce.matches||S.mo===0}
+function applySettings(){
+  var r=document.documentElement;
+  r.style.setProperty("--z",S.z);
+  if(S.z>=1.5)r.setAttribute("data-big","");else r.removeAttribute("data-big");
+  r.setAttribute("data-theme",S.theme);
+  if(S.sp)r.setAttribute("data-spacing","wide");else r.removeAttribute("data-spacing");
+  if(S.mo===0)r.setAttribute("data-motion","off");else r.removeAttribute("data-motion");
+  $$("[data-set]").forEach(function(b){b.setAttribute("aria-pressed",String(S[b.dataset.set])===b.dataset.v?"true":"false")});
+  var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",S.theme==="hc"?"#000000":"#0F1A15");
+  sv("set",JSON.stringify(S));
+  if(calm())hOn=false;
+  if(hplay)hRun();
+}
+$$("[data-set]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var key=b.dataset.set,v=b.dataset.v;
+    S[key]=key==="theme"?v:+v;
+    applySettings();
+    $("pmsg").textContent=g("a11y.applied");
+  });
+});
+$("reset").addEventListener("click",function(){S={z:1,theme:"auto",sp:0,mo:1};applySettings();$("pmsg").textContent=g("a11y.applied")});
+
+/* panel: disclosure that closes on Esc and on outside click, focus returns to the toggle */
+var pb=$("a11yb"),pp=$("a11yp");
+function panel(open,focusBack){
+  pp.hidden=!open;pb.setAttribute("aria-expanded",open?"true":"false");
+  if(open){var cur=pp.querySelector('[aria-pressed="true"]')||pp.querySelector("button");if(cur)cur.focus()}
+  else if(focusBack)pb.focus();
+}
+pb.addEventListener("click",function(){panel(pp.hidden,true)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pp.hidden){panel(false,true)}});
+document.addEventListener("click",function(e){if(!pp.hidden&&!pp.contains(e.target)&&!pb.contains(e.target))panel(false,false)});
+
+/* ===================== Language ===================== */
+function pickLang(){
+  var ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).map(function(x){return String(x).toLowerCase().split(/[-_]/)[0]});
+  if(ls.indexOf("kk")>-1)return "kk";
+  for(var i=0;i<ls.length;i++){if(ls[i]==="ru"||ls[i]==="en")return ls[i]}
+  var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  return /^Asia\/(Almaty|Aqtau|Aqtobe|Atyrau|Oral|Qostanay|Qyzylorda)$/.test(tz)?"ru":"en";
+}
+function setLang(l){
+  if(!I[l])l="ru";
+  L=l;document.documentElement.lang=l;document.title=g("title");
+  $$("[data-i]").forEach(function(e){if(e.tagName!=="TITLE")e.textContent=g(e.dataset.i)});
+  $$("[data-ia]").forEach(function(e){e.setAttribute("aria-label",g(e.dataset.ia))});
+  $$("[data-ialt]").forEach(function(e){e.setAttribute("alt",g(e.dataset.ialt))});
+  $$("[data-ititle]").forEach(function(e){e.setAttribute("title",g(e.dataset.ititle))});
+  $$("[data-imeta]").forEach(function(e){e.setAttribute("content",g(e.dataset.imeta))});
+  $$("#langs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false")});
+  var po=$("polop");po.textContent=CONFIG.operator?g("pol.op").replace("{op}",CONFIG.operator):"";po.hidden=!CONFIG.operator;
+  if(CONFIG.endpoint)$("polp1").textContent=g("pol.p1s");
+  if(CONFIG.contactEmail){var p1=$("polp1");p1.textContent=p1.textContent.replace(/\[[^\]]*\]/,CONFIG.contactEmail)}
+  renderDemo();renderSim();hLabel();renderStories();
+  sv("lang",l);
+}
+$("langs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.dataset.l)});
+
+/* ===================== Demo ===================== */
+var Q=-1;
+var DIR=["l","s","r","s","s"],TAGS=[["door","bus"],["sign"],["bus"],["note"],[]];
+var stage=$("stage"),sp=$("sp"),vst=$("vst");
+function renderDemo(){
+  var vps=$$(".vp");
+  if(Q<0){
+    $("anst").textContent=g("demo.idle");$("svs").textContent="";vst.textContent=g("demo.vw");
+    vps.forEach(function(v){v.classList.remove("on")});return;
+  }
+  stage.classList.toggle("clear",Q!==4); /* the cautious answer keeps the scene blurred */
+  $$(".tag").forEach(function(r){r.classList.toggle("on",TAGS[Q].indexOf(r.dataset.k)>-1)});
+  $("anst").textContent=g("demo.a"+(Q+1));$("svs").textContent=g("demo.hl"+(Q+1));
+  var d=DIR[Q];
+  vps.forEach(function(v){v.classList.remove("on");if(v.dataset.d===d){void v.offsetWidth;v.classList.add("on")}});
+  var key=d==="l"?"l":d==="r"?"r":"s";
+  vst.textContent=g("demo.vib")+": "+g("demo.v"+key)+" — "+g("demo.p"+key);
+}
+$("qs").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  Q=+b.dataset.q;sp.textContent="";
+  $$("#qs button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+  renderDemo();haptic(DIR[Q]);
+});
+
+/* Pendant vibration: Vibration API where supported, quiet stereo pulses elsewhere (iOS has no Vibration API).
+   Patterns: left = 1 short, right = 2 short, stop = 1 long. */
+var SGs=ld("sg"),SG=SGs===null?1:Math.min(2,Math.max(0,+SGs||0)),AC=null;
+function haptic(d){
+  var kf=[.7,1,1.6][SG];
+  var pat=(d==="l"?[160]:d==="r"?[160,110,160]:[520]).map(function(x){return Math.round(x*kf)});
+  try{if(navigator.vibrate&&navigator.vibrate(pat))return}catch(e){}
+  try{
+    var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+    AC=AC||new Ctx();if(AC.state==="suspended")AC.resume();
+    var pan=AC.createStereoPanner?AC.createStereoPanner():null,dest=pan||AC.destination;
+    if(pan){pan.pan.value=d==="l"?-1:d==="r"?1:0;pan.connect(AC.destination)}
+    var t0=AC.currentTime+.02,at=0;
+    pat.forEach(function(ms,i){
+      if(i%2===0){
+        var s=t0+at/1000,e=s+ms/1000,o=AC.createOscillator(),gn=AC.createGain(),gv=.12*[.6,1,1.6][SG];
+        o.type="sine";o.frequency.value=170;
+        gn.gain.setValueAtTime(0,s);gn.gain.linearRampToValueAtTime(gv,s+.01);gn.gain.setValueAtTime(gv,e-.02);gn.gain.linearRampToValueAtTime(0,e);
+        o.connect(gn);gn.connect(dest);o.start(s);o.stop(e+.02);
+      }
+      at+=ms;
+    });
+  }catch(e){}
+}
+function applySG(){$$("[data-sg]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.sg===SG?"true":"false")})}
+$$("[data-sg]").forEach(function(b){b.addEventListener("click",function(){SG=+b.dataset.sg;sv("sg",SG);applySG();haptic(Q>=0?DIR[Q]:"l")})});
+applySG();
+
+/* ===================== Speech (voices load asynchronously, esp. Safari/iOS) ===================== */
+var VC=[],haveSpeech="speechSynthesis" in window;
+function loadVoices(){try{VC=speechSynthesis.getVoices()||[]}catch(e){VC=[]}return VC}
+if(haveSpeech){
+  loadVoices();
+  if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",loadVoices);
+  else speechSynthesis.onvoiceschanged=loadVoices;
+}
+function whenVoices(cb){
+  if(loadVoices().length){cb();return}
+  var done=false,tm;
+  function fin(){if(!done){done=true;clearTimeout(tm);loadVoices();cb()}}
+  tm=setTimeout(fin,2000);
+  if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function h(){speechSynthesis.removeEventListener("voiceschanged",h);fin()});
+  else speechSynthesis.onvoiceschanged=fin;
+}
+/* say(): speaks txt in the chosen language; with no voice for it, falls back to the Russian text and voice */
+function say(txt,lang,msgEl,ruTxt){
+  msgEl.textContent="";
+  if(!haveSpeech){msgEl.textContent=g("demo.nosp");return}
+  whenVoices(function(){
+    function find(l){return VC.filter(function(v){return v.lang.toLowerCase().replace("_","-").indexOf(VOICE[l].slice(0,2))===0})}
+    var use=lang,text=txt,mv=find(lang);
+    if(VC.length&&!mv.length&&lang!=="ru"&&ruTxt){var rv=find("ru");if(rv.length){use="ru";text=ruTxt;mv=rv;msgEl.textContent=g("demo.nov2")}}
+    if(VC.length&&!mv.length){msgEl.textContent=g("demo.nov");return}
+    var u=new SpeechSynthesisUtterance(text);u.lang=VOICE[use];
+    try{if(mv.length)u.voice=mv[0]}catch(e){}
+    u.onerror=function(){msgEl.textContent=g("demo.err")};
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  });
+}
+$("speak").addEventListener("click",function(){
+  sp.textContent="";
+  if(Q<0){sp.textContent=g("demo.ask");return}
+  var k="a"+(Q+1);say(g("demo."+k),L,sp,I.ru.demo[k]);
+});
+$$("[data-ex]").forEach(function(b){
+  b.addEventListener("click",function(){var l=b.dataset.ex;say(I[l].demo.a1,l,sp,I.ru.demo.a1)});
+});
+$("guide").addEventListener("click",function(){say(g("guide.text"),L,$("pmsg"),I.ru.guide.text)});
+
+/* ===================== One-button simulator ===================== */
+var sim=$("simbtn"),pend=$("pend"),simState=0,clicks=0,ct=null,holdT=null,held=false,isDown=false,lastEnd=0;
+function renderSim(){
+  $("simout").textContent=simState===4?g("ctl.r3e"):simState?g("ctl.r"+simState):g("ctl.idle");
+  $$(".act").forEach(function(a){a.classList.toggle("on",+a.dataset.act===simState||(simState===4&&a.dataset.act==="3"))});
+}
+function fire(k){simState=k;renderSim();pend.classList.add("live");setTimeout(function(){if(simState!==3)pend.classList.remove("live")},900)}
+function countPress(){clicks++;clearTimeout(ct);ct=setTimeout(function(){fire(clicks>=2?2:1);clicks=0},320)}
+function pressStart(){
+  isDown=true;held=false;sim.classList.add("down");
+  clearTimeout(holdT);holdT=setTimeout(function(){held=true;clicks=0;clearTimeout(ct);fire(3)},600);
+}
+function pressEnd(){
+  if(!isDown)return;
+  isDown=false;lastEnd=Date.now();sim.classList.remove("down");clearTimeout(holdT);
+  if(held){held=false;simState=4;renderSim();pend.classList.remove("live");return}
+  countPress();
+}
+sim.addEventListener("pointerdown",function(e){try{sim.setPointerCapture(e.pointerId)}catch(x){}pressStart()});
+sim.addEventListener("pointerup",pressEnd);
+sim.addEventListener("pointercancel",function(){isDown=false;sim.classList.remove("down");clearTimeout(holdT)});
+sim.addEventListener("keydown",function(e){
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)pressStart()}
+});
+sim.addEventListener("keyup",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pressEnd()}});
+/* screen readers (VoiceOver, TalkBack) send a plain click without pointer or key events: count it as one press */
+sim.addEventListener("click",function(){if(Date.now()-lastEnd>600)countPress()});
+$$(".act").forEach(function(a){a.addEventListener("click",function(){fire(+a.dataset.act);if(+a.dataset.act===3)setTimeout(function(){simState=4;renderSim();pend.classList.remove("live")},1600)})});
+
+/* ===================== How it works: steps + play/pause ===================== */
+var hbox=$("howbox"),hplay=$("hplay"),hs=0,hOn=!calm(),htimer=null;
+function hLabel(){hplay.textContent=g(hOn?"how.pause":"how.play")}
+function setStep(i){hs=i;hbox.dataset.s=i;$$("#steps button").forEach(function(b,k){b.setAttribute("aria-pressed",k===i?"true":"false")})}
+function hRun(){clearInterval(htimer);if(hOn)htimer=setInterval(function(){setStep((hs+1)%4)},2600);hLabel()}
+hplay.addEventListener("click",function(){hOn=!hOn;hRun()});
+$("steps").addEventListener("click",function(e){var b=e.target.closest("button");if(b){setStep(+b.dataset.st);hOn=false;hRun()}});
+
+/* ===================== Dialogs: focus always returns to the opener ===================== */
+function wireDialog(d,openers,closeBtn){
+  var last=null;
+  function open(o){last=o;if(d.showModal)d.showModal();else d.setAttribute("open","");closeBtn.focus()}
+  function close(){if(d.close)d.close();else{d.removeAttribute("open");if(last)last.focus()}}
+  openers.forEach(function(o){o.addEventListener("click",function(){open(o)})});
+  closeBtn.addEventListener("click",close);
+  d.addEventListener("click",function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});
+  d.addEventListener("close",function(){if(last)last.focus()});
+}
+wireDialog($("pol"),[$("polb"),$("polb2"),$("polb3")],$("polx"));
+wireDialog($("help"),[$("helpb")],$("helpx"));
+
+/* ===================== Forms ===================== */
+var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function store(key,rec){var list=[];try{list=JSON.parse(ld(key)||"[]")}catch(x){}list.push(rec);sv(key,JSON.stringify(list))}
+function send(rec,onOk,onFail){
+  if(!CONFIG.endpoint){onOk(false);return}
+  fetch(CONFIG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)})
+    .then(function(){onOk(true)}).catch(onFail);
+}
+var F=$("wl"),E=$("err");
+function bad(el,m,box){el.setAttribute("aria-invalid","true");box.textContent=m;el.focus()}
+F.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(F.website.value)return; /* honeypot: bots fill hidden fields */
+  var nm=F.nm.value.trim(),em=F.em.value.trim();E.textContent="";
+  [F.nm,F.em,F.ag].forEach(function(x){x.removeAttribute("aria-invalid")});
+  if(nm.length<2)return bad(F.nm,g("join.en"),E);
+  if(!EMAIL.test(em))return bad(F.em,g("join.ee"),E);
+  if(!F.ag.checked)return bad(F.ag,g("join.ea"),E);
+  var rec={type:"waitlist",name:nm,email:em,role:F.rl.value,lang:L,ts:Date.now()};
+  store("wl",rec);
+  var sb=F.querySelector("button[type=submit]");sb.disabled=true;
+  send(rec,function(sent){F.hidden=true;var o=$("okb");o.hidden=false;o.textContent=g(sent?"join.ok2":"join.ok").replace("{n}",nm);o.focus()},
+    function(){sb.disabled=false;E.textContent=g("join.neterr")});
+});
+var PF=$("pf"),PE=$("perr");
+PF.addEventListener("submit",function(e){
+  e.preventDefault();if(PF.website.value)return;PE.textContent="";
+  var org=PF.org.value.trim(),em=PF.pem.value.trim();
+  [PF.org,PF.pem,PF.pag].forEach(function(x){x.removeAttribute("aria-invalid")});
+  if(org.length<2)return bad(PF.org,g("part.eo"),PE);
+  if(!EMAIL.test(em))return bad(PF.pem,g("join.ee"),PE);
+  if(!PF.pag.checked)return bad(PF.pag,g("join.ea"),PE);
+  var offers=$$("input[name=of]:checked",PF).map(function(x){return x.value});
+  var rec={type:"partner",org:org,orgType:PF.ot.value,offers:offers,email:em,message:PF.pm.value.trim(),lang:L,ts:Date.now()};
+  store("pl",rec);
+  var sb=PF.querySelector("button[type=submit]");sb.disabled=true;
+  send(rec,function(){PF.hidden=true;var o=$("pok");o.hidden=false;o.textContent=g("part.ok").replace("{n}",org);o.focus()},
+    function(){sb.disabled=false;PE.textContent=g("join.neterr")});
+});
+$("partnerbtn").addEventListener("click",function(e){e.preventDefault();var d=$("pdet");d.open=true;d.scrollIntoView({behavior:calm()?"auto":"smooth",block:"start"});PF.org.focus({preventScroll:true})});
+
+/* ===================== Optional blocks: video + real stories ===================== */
+if(CONFIG.videoId){$("vf").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(CONFIG.videoId);$("vid").hidden=false}
+function renderStories(){
+  var box=$("quotes");box.textContent="";
+  $("stories").hidden=!CONFIG.stories.length;
+  CONFIG.stories.forEach(function(x){
+    var b=document.createElement("blockquote"),p=document.createElement("p"),c=document.createElement("cite");
+    b.className="card";
+    p.textContent=(x.q&&(x.q[L]||x.q.ru))||"";c.textContent=(x.who&&(x.who[L]||x.who.ru))||"";
+    b.appendChild(p);b.appendChild(c);box.appendChild(b);
+  });
+}
+
+/* ===================== Motion: reveal, header shadow, product tilt ===================== */
+var rvs=$$(".rv");
+if("IntersectionObserver" in window&&!calm()){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  rvs.forEach(function(el){io.observe(el)});
+}else{rvs.forEach(function(el){el.classList.add("in")})}
+var hdr=$("top");
+window.addEventListener("scroll",function(){hdr.classList.toggle("sc",window.scrollY>8)},{passive:true});
+var shot=$("shot");
+shot.addEventListener("pointermove",function(e){
+  if(calm())return;
+  var r=shot.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  shot.style.setProperty("--ry",(x*16)+"deg");shot.style.setProperty("--rx",(-y*10)+"deg");
+});
+shot.addEventListener("pointerleave",function(){shot.style.setProperty("--ry","0deg");shot.style.setProperty("--rx","0deg")});
+if(mqReduce.addEventListener)mqReduce.addEventListener("change",function(){if(calm())hOn=false;hRun()});
+
+/* ===================== Init ===================== */
+applySettings();
+setLang(ld("lang")||pickLang());
+setStep(0);hRun();
+})();
+</script>
+</body>
+</html>
